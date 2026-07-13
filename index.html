@@ -1,6 +1,377 @@
-<h1>PET SHOP FOCINHOS</h1>
-<h2>Seu melhor amigo sendo bem tratado</h2>
-<h3>Visite nossa loja!</h3>
-<p>Confira: Serviço de Delivery Disponível</p>
-<h4>Agende um horário pelo WhatsApp</h4>
-<h5>Horário De atendimento</h5>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Soberania | Diagnóstico Sistêmico</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Manrope:wght@200;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --gold: #D4AF37;
+            --dark-gold: #8B7322;
+            --gray: #333333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html, body {
+            background-color: var(--black);
+            color: var(--white);
+            font-family: 'Manrope', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* O Ruído - Textura de Fundo para quebrar o "liso" digital */
+        .noise {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.05"/%3E%3C/svg%3E');
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.8;
+        }
+
+        /* Luz Dinâmica que segue o usuário */
+        .spotlight {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(212, 175, 55, 0.08) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Hero Imponente */
+        .hero {
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 5vw;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(3.5rem, 12vw, 9rem);
+            line-height: 0.9;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+
+        /* Efeito de preenchimento de texto agressivo */
+        .hero h1 span.solid {
+            color: var(--white);
+            -webkit-text-stroke: 0;
+            display: block;
+            margin-top: -10px;
+        }
+
+        .hero h1 span.gold {
+            color: var(--gold);
+            -webkit-text-stroke: 0;
+            font-style: italic;
+        }
+
+        .line-accent {
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            margin: 40px 0;
+            transition: width 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: #999;
+            max-width: 600px; /* Largura levemente aumentada para acomodar o texto */
+            font-weight: 200;
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s 0.8s forwards;
+        }
+
+        /* Quebra de linha controlada para o parágrafo */
+        .break-line {
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* Link de atalho no Hero */
+        .hero-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeUp 1s 1.2s forwards;
+            width: fit-content;
+        }
+
+        .hero-link:hover {
+            border-bottom: 1px solid var(--gold);
+            color: var(--white);
+        }
+
+        /* Indicador de Scroll */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 5vh;
+            left: 5vw;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            opacity: 0;
+            animation: fadeUp 1s 1.5s forwards;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #666;
+        }
+
+        .scroll-indicator .mouse {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollLine 2s infinite cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        /* Seção Manifesto - Impacto Visual */
+        .manifesto {
+            min-height: 100vh;
+            padding: 15vh 5vw;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .manifesto-box {
+            border-left: 1px solid var(--gray);
+            padding-left: clamp(20px, 5vw, 60px);
+            position: relative;
+        }
+
+        .manifesto-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -1px;
+            width: 2px; height: 0%;
+            background: var(--gold);
+            transition: height 1.5s ease;
+        }
+
+        .manifesto-box.in-view::before {
+            height: 100%;
+        }
+
+        .manifesto h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            margin-bottom: 30px;
+            color: var(--white);
+            line-height: 1.1;
+        }
+
+        .manifesto p {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            color: #888;
+            max-width: 700px;
+            font-weight: 200;
+        }
+
+        /* O Botão - Brutalista e Magnético */
+        .cta-section {
+            padding: 10vh 5vw 20vh;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+            position: relative;
+        }
+
+        .btn-brutal {
+            display: inline-flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.25); /* Contraste aumentado */
+            color: var(--white);
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.05); /* Glow sutil adicionado */
+        }
+
+        .btn-brutal::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: var(--white);
+            transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: -1;
+        }
+
+        .btn-brutal:hover, .btn-brutal:active {
+            color: var(--black);
+            border-color: var(--white);
+            transform: scale(0.98);
+        }
+
+        .btn-brutal:hover::before, .btn-brutal:active::before {
+            transform: translateX(100%);
+        }
+
+        .btn-brutal span.arrow {
+            color: var(--gold);
+            font-size: 2rem;
+            line-height: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-brutal:hover span.arrow {
+            transform: translateX(10px);
+            color: var(--black);
+        }
+
+        .disclaimer {
+            margin-top: 20px;
+            font-size: 0.7rem;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        /* Animações e Classes JS */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scrollLine {
+            0% { transform: scaleY(0); transform-origin: top; }
+            50% { transform: scaleY(1); transform-origin: top; }
+            50.1% { transform: scaleY(1); transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="noise"></div>
+    <div class="spotlight" id="spotlight"></div>
+
+    <section class="hero">
+        <h1>
+            Ambientes <br>
+            <span class="solid">São</span>
+            <span class="gold">Soberanos.</span>
+        </h1>
+        <div class="line-accent" id="heroLine"></div>
+        <p>
+            Da inteligência do espaço físico à arquitetura invisível do digital. 
+            <span class="break-line">Onde o seu negócio opera dita o limite do seu poder de cobrança.</span>
+        </p>
+        
+        <!-- Atalho visual para pessoas prontas para converter -->
+        <a href="#cta" class="hero-link">Iniciar Aplicação</a>
+
+        <!-- Indicador de Rolagem para instruir o cérebro do usuário -->
+        <div class="scroll-indicator">
+            <span>Descubra</span>
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <section class="manifesto">
+        <div class="manifesto-box reveal">
+            <h2>Eu não aceito<br>qualquer projeto.</h2>
+            <p>A mediocridade é contagiosa. Profissionais com entregas brilhantes apodrecem em posicionamentos genéricos.<br><br>Meu diagnóstico destrói a fricção. Eu não decoro páginas; eu construo ecossistemas onde a sua autoridade é a única regra.</p>
+        </div>
+    </section>
+
+    <!-- O ID "cta" permite que o atalho do topo ancore direto para cá -->
+    <section id="cta" class="cta-section reveal">
+        <a href="https://wa.me/5531982313684?text=Ol%C3%A1%2C%20meu%20neg%C3%B3cio%20exige%20maestria.%20Cansei%20de%20ter%20uma%20entrega%20comum.%20Quero%20conhecer%20o%20pr%C3%B3ximo%20n%C3%ADvel" class="btn-brutal" target="_blank">
+            <span>Aplicar para Análise</span>
+            <span class="arrow">→</span>
+        </a>
+        <div class="disclaimer">Apenas para operações que exigem maestria.</div>
+    </section>
+
+    <script>
+        // 1. Linha do Hero cresce ao carregar
+        window.addEventListener('load', () => {
+            document.getElementById('heroLine').style.width = 'clamp(100px, 30vw, 300px)';
+        });
+
+        // 2. Luz Dinâmica acompanha o mouse/toque suavemente
+        const spotlight = document.getElementById('spotlight');
+        window.addEventListener('mousemove', (e) => {
+            spotlight.style.setProperty('--x', `${e.clientX}px`);
+            spotlight.style.setProperty('--y', `${e.clientY}px`);
+        });
+        window.addEventListener('touchmove', (e) => {
+            spotlight.style.setProperty('--x', `${e.touches[0].clientX}px`);
+            spotlight.style.setProperty('--y', `${e.touches[0].clientY}px`);
+        });
+
+        // 3. Efeito de Revelação Brutalista no Scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const manifestoBox = document.querySelector('.manifesto-box');
+
+        const revealOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if(entry.target.classList.contains('manifesto-box')) {
+                        entry.target.classList.add('in-view');
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+
+        reveals.forEach(reveal => {
+            revealOnScroll.observe(reveal);
+        });
+    </script>
+</body>
+</html>
