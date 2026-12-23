@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robert Macedo Lima: live Shopify and WooCommerce store data</title>
+<meta name="description" content="Find live Shopify and WooCommerce stores by country, app, theme and catalog size. Every store is opened during your run. Built by Robert Macedo Lima, in Brazil.">
+<link rel="canonical" href="https://digitalrobertlima.github.io/store-finder/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://digitalrobertlima.github.io/store-finder/">
+<meta property="og:title" content="Find Shopify and WooCommerce stores that are live today">
+<meta property="og:description" content="Filter by country, app and catalog size. Every store is opened during your run.">
+<meta property="og:image" content="https://digitalrobertlima.github.io/store-finder/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8f7d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band top">
+  <a class="name" href="#top">Robert Macedo Lima</a>
+  <nav aria-label="Main"><a href="#data">The data</a><a href="#searches">Searches</a><a href="#more">More work</a><a href="../" lang="pt-BR">Em português</a></nav>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="band intro">
+    <h1>Find Shopify and WooCommerce stores that are live today</h1>
+    <div>
+      <p>My Store Finder opens every store while your search runs, then tells you what it sells, which apps it uses and when it last added a product.</p>
+      <a class="go" href="https://apify.com/rmacedo_dev/shopify-woocommerce-store-finder">Open Store Finder on Apify</a>
+    </div>
+  </div>
+  <form class="band filters" id="filters">
+    <label for="platform">Platform<select id="platform"><option value="">Any platform</option><option value="shopify">Shopify</option><option value="woocommerce">WooCommerce</option></select></label>
+    <label for="app">Uses the app<select id="app"><option value="">Any app</option><option>Klaviyo</option><option>Meta Pixel</option><option>Judge.me</option><option>Trustpilot</option></select></label>
+    <label for="size">Products, at least<select id="size"><option value="0">Any number</option><option>300</option><option>500</option><option>1500</option></select></label>
+    <p id="count" role="status">8 of 8 stores match.</p>
+  </form>
+  <div class="street" id="street" role="group" aria-label="Sample stores"></div>
+  <div class="pavement"><div class="band">
+    <dl id="record" aria-live="polite"></dl>
+    <p class="note">Eight real results from test runs on 23 December 2026 (UTC). They are public store pages, not my customers or partners.</p>
+  </div></div>
+</section>
+
+<section class="band" id="data">
+  <h2>You pay for stores, not for dead links</h2>
+  <div class="figures">
+    <p><b>$4</b>for 1,000 stores delivered. Set a maximum cost and the run stops there.</p>
+    <p><b>$0</b>for sites that are not stores, do not answer or do not match your filters.</p>
+    <p><b>1 million</b>most visited sites in Chrome are the starting list. You can also paste your own domains.</p>
+  </div>
+  <div class="limits">
+    <h3>Good to know before you buy</h3>
+    <ul>
+      <li>Very small or brand-new stores are not on the list. Paste their domains to check them.</li>
+      <li>WooCommerce searches take longer, because those stores are rarer on the list.</li>
+      <li>Results describe stores only: no e-mails, phone numbers or people.</li>
+      <li>A field stays empty when the store does not publish it.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="searches" id="searches"><div class="band">
+  <h2>Three searches to start with</h2>
+  <p>Copy one into the JSON input on Apify and change the values.</p>
+  <div class="trio">
+    <article><h3>Active stores in one country</h3><p>UK Shopify stores with 20 or more products and something new in the last 90 days.</p>
+<pre tabindex="0"><code>{
+  "platforms": ["shopify"],
+  "countries": ["GB"],
+  "minProducts": 20,
+  "newProductWithinDays": 90,
+  "maxStores": 500
+}</code></pre><button type="button">Copy</button></article>
+    <article><h3>Stores using a certain app</h3><p>Coffee stores that run Klaviyo. Useful if you sell to the same shops, or against that app.</p>
+<pre tabindex="0"><code>{
+  "keywords": ["coffee"],
+  "apps": ["Klaviyo"],
+  "maxStores": 100,
+  "maxSitesToCheck": 50000
+}</code></pre><button type="button">Copy</button></article>
+    <article><h3>A list you already have</h3><p>Find out which of your domains are Shopify or WooCommerce stores. The others are free.</p>
+<pre tabindex="0"><code>{
+  "domains": [
+    "allbirds.com",
+    "deathwishcoffee.com",
+    "github.com"
+  ]
+}</code></pre><button type="button">Copy</button></article>
+  </div>
+</div></section>
+
+<section class="band more" id="more">
+  <div class="receipt" aria-hidden="true"><b>Pastelaria Modelo</b><span>2 Pastel de carne<i>18,00</i></span><span>1 Caldo de cana<i>7,00</i></span><span class="sum">Total<i>25,00</i></span><small>Obrigado, volte sempre!</small></div>
+  <div>
+    <h2>Also by me: Balcão Pronto</h2>
+    <p>Free browser tools for small shops in Brazil: print receipts on a thermal printer, make Pix payment codes and take orders on WhatsApp. No sign-up. In Portuguese.</p>
+    <a class="go" href="https://digitalrobertlima.github.io/claude/">Open Balcão Pronto</a>
+  </div>
+</section>
+</main>
+<footer><div class="band">
+  <div><h2>Robert Macedo Lima</h2><p>I work from Brazil and make small tools that do one job and say plainly what they cost.</p></div>
+  <div><h3>Questions or a missing app?</h3><p>Write on the Issues tab of <a href="https://apify.com/rmacedo_dev/shopify-woocommerce-store-finder/issues">Store Finder on Apify</a>.</p></div>
+  <div lang="pt-BR"><h3>Fala português?</h3><p>Conheça <a href="../">a minha história e tudo o que eu faço</a>.</p></div>
+  <p class="note">Independent work, not affiliated with Shopify, WooCommerce, Google or Apify. The list of popular sites is the <a href="https://github.com/zakird/crux-top-lists">Chrome UX Report top million</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div></footer>
+<script src="street.js"></script>
+</body>
+</html>

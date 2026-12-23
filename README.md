@@ -1,6 +1,7 @@
 # digitalrobertlima.github.io
 
-- `index.html` and `assets/`: home page in English, presenting Store Finder and Balcão Pronto. Plain HTML, CSS and JavaScript, no build step.
-- `soberania/`: the Portuguese page that used to be the home page, unchanged.
+- `index.html`, `assets/perfil.css`: página de perfil em português, a biografia do Robert com links para tudo o que ele faz. HTML e CSS puros, sem build.
+- `store-finder/`: página em inglês do Store Finder (era a página inicial até dezembro de 2026). As oito lojas em `store-finder/street.js` são resultados reais de testes. Não inventar lojas.
+- `soberania/`: página antiga em português, sem mudanças.
 
-The eight sample stores in `assets/street.js` are real results from test runs. Do not add made-up ones.
+Projeto novo entra na lista "Tudo o que eu faço"; só vai para o texto da história se mudar a história.

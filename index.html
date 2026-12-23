@@ -1,112 +1,87 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Robert Macedo Lima: live Shopify and WooCommerce store data</title>
-<meta name="description" content="Find live Shopify and WooCommerce stores by country, app, theme and catalog size. Every store is opened during your run. Built by Robert Macedo Lima, in Brazil.">
+<title>Robert Macedo Lima</title>
+<meta name="description" content="A história de Robert Macedo Lima em links: design de ambientes, ferramentas para o comércio, apps de dinheiro digital e sites.">
 <link rel="canonical" href="https://digitalrobertlima.github.io/">
-<meta property="og:type" content="website">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://digitalrobertlima.github.io/">
-<meta property="og:title" content="Find Shopify and WooCommerce stores that are live today">
-<meta property="og:description" content="Filter by country, app and catalog size. Every store is opened during your run.">
-<meta property="og:image" content="https://digitalrobertlima.github.io/assets/cover.png">
+<meta property="og:title" content="Robert Macedo Lima">
+<meta property="og:description" content="Do balcão de loja ao design de ambientes e aos apps. A minha história, com link para tudo o que eu faço.">
+<meta property="og:image" content="https://digitalrobertlima.github.io/assets/capa.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ff8f7d">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/gabarito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
+<meta name="theme-color" content="#050404">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/perfil.css">
 </head>
 <body>
-<header class="band top">
-  <a class="name" href="#top">Robert Macedo Lima</a>
-  <nav aria-label="Main"><a href="#data">The data</a><a href="#searches">Searches</a><a href="#more">More work</a><a href="soberania/" lang="pt-BR">Em português</a></nav>
+<main>
+<header class="capa">
+  <img src="assets/robert-em-pe.jpg" width="928" height="1120" alt="Robert de braços cruzados, com terno vinho, camisa preta e óculos escuros" fetchpriority="high">
+  <div class="texto">
+    <h1>Robert Macedo Lima</h1>
+    <p>Venho do balcão de loja, estudo design de ambientes e crio apps com inteligência artificial.</p>
+    <nav aria-label="Principal">
+      <a class="botao" href="#historia">Ler minha história</a>
+      <a href="#tudo">Ver tudo o que eu faço</a>
+    </nav>
+  </div>
 </header>
-<main id="top">
-<section class="hero">
-  <div class="band intro">
-    <h1>Find Shopify and WooCommerce stores that are live today</h1>
-    <div>
-      <p>My Store Finder opens every store while your search runs, then tells you what it sells, which apps it uses and when it last added a product.</p>
-      <a class="go" href="https://apify.com/rmacedo_dev/shopify-woocommerce-store-finder">Open Store Finder on Apify</a>
-    </div>
-  </div>
-  <form class="band filters" id="filters">
-    <label for="platform">Platform<select id="platform"><option value="">Any platform</option><option value="shopify">Shopify</option><option value="woocommerce">WooCommerce</option></select></label>
-    <label for="app">Uses the app<select id="app"><option value="">Any app</option><option>Klaviyo</option><option>Meta Pixel</option><option>Judge.me</option><option>Trustpilot</option></select></label>
-    <label for="size">Products, at least<select id="size"><option value="0">Any number</option><option>300</option><option>500</option><option>1500</option></select></label>
-    <p id="count" role="status">8 of 8 stores match.</p>
-  </form>
-  <div class="street" id="street" role="group" aria-label="Sample stores"></div>
-  <div class="pavement"><div class="band">
-    <dl id="record" aria-live="polite"></dl>
-    <p class="note">Eight real results from test runs on 23 December 2026 (UTC). They are public store pages, not my customers or partners.</p>
-  </div></div>
+
+<section class="historia" id="historia" aria-label="Minha história">
+  <p>Comecei em 2015, como jovem aprendiz na Riachuelo, repondo mercadoria. Depois atendi no balcão, vendi móveis de alto padrão e supervisionei uma loja inteira: equipe, escala, estoque e caixa.</p>
+  <p>De manhã, estudo Design de Ambientes na UEMG. É dali que saem os meus <a href="https://digitalrobertlima.github.io/galaxy/">projetos de ambientes</a> e a <a href="https://digitalrobertlima.github.io/recrutamento-rdesk/">RDESK Design</a>, onde desenho em 3D, gravo a laser e crio impressos.</p>
+  <p>Em 2022 publiquei meus primeiros códigos, alguns escritos no próprio celular. Hoje crio com apoio de inteligência artificial e levo a ideia do problema até o ar.</p>
+  <p>Como conheço o balcão, comecei por ele. O <a href="https://digitalrobertlima.github.io/claude/">Balcão Pronto</a> imprime recibos, o <a href="https://digitalrobertlima.github.io/pedidos-fila/">Pedido na Fila</a> acaba com a espera e o <a href="https://digitalrobertlima.github.io/gerador-qr-code-pix/">RDESK Pix</a> gera a cobrança na hora. Para o banho e tosa da minha família, fiz o <a href="https://focinhosamados.com.br/">site da Focinhos Amados</a>.</p>
+  <p>Também quis entender o dinheiro por dentro. Daí nasceram o <a href="https://digitalrobertlima.github.io/xBRL/">BRLS</a>, um real digital ainda em fase inicial, e o canal <a href="https://www.youtube.com/@guruinvestidorbrasil">Guru Investidor</a>, no YouTube.</p>
+  <p>E fui além do português: o <a href="store-finder/" hreflang="en">Store Finder</a> encontra lojas virtuais ativas em vários países.</p>
 </section>
 
-<section class="band" id="data">
-  <h2>You pay for stores, not for dead links</h2>
-  <div class="figures">
-    <p><b>$4</b>for 1,000 stores delivered. Set a maximum cost and the run stops there.</p>
-    <p><b>$0</b>for sites that are not stores, do not answer or do not match your filters.</p>
-    <p><b>1 million</b>most visited sites in Chrome are the starting list. You can also paste your own domains.</p>
-  </div>
-  <div class="limits">
-    <h3>Good to know before you buy</h3>
-    <ul>
-      <li>Very small or brand-new stores are not on the list. Paste their domains to check them.</li>
-      <li>WooCommerce searches take longer, because those stores are rarer on the list.</li>
-      <li>Results describe stores only: no e-mails, phone numbers or people.</li>
-      <li>A field stays empty when the store does not publish it.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="searches" id="searches"><div class="band">
-  <h2>Three searches to start with</h2>
-  <p>Copy one into the JSON input on Apify and change the values.</p>
-  <div class="trio">
-    <article><h3>Active stores in one country</h3><p>UK Shopify stores with 20 or more products and something new in the last 90 days.</p>
-<pre tabindex="0"><code>{
-  "platforms": ["shopify"],
-  "countries": ["GB"],
-  "minProducts": 20,
-  "newProductWithinDays": 90,
-  "maxStores": 500
-}</code></pre><button type="button">Copy</button></article>
-    <article><h3>Stores using a certain app</h3><p>Coffee stores that run Klaviyo. Useful if you sell to the same shops, or against that app.</p>
-<pre tabindex="0"><code>{
-  "keywords": ["coffee"],
-  "apps": ["Klaviyo"],
-  "maxStores": 100,
-  "maxSitesToCheck": 50000
-}</code></pre><button type="button">Copy</button></article>
-    <article><h3>A list you already have</h3><p>Find out which of your domains are Shopify or WooCommerce stores. The others are free.</p>
-<pre tabindex="0"><code>{
-  "domains": [
-    "allbirds.com",
-    "deathwishcoffee.com",
-    "github.com"
-  ]
-}</code></pre><button type="button">Copy</button></article>
-  </div>
-</div></section>
-
-<section class="band more" id="more">
-  <div class="receipt" aria-hidden="true"><b>Pastelaria Modelo</b><span>2 Pastel de carne<i>18,00</i></span><span>1 Caldo de cana<i>7,00</i></span><span class="sum">Total<i>25,00</i></span><small>Obrigado, volte sempre!</small></div>
-  <div>
-    <h2>Also by me: Balcão Pronto</h2>
-    <p>Free browser tools for small shops in Brazil: print receipts on a thermal printer, make Pix payment codes and take orders on WhatsApp. No sign-up. In Portuguese.</p>
-    <a class="go" href="https://digitalrobertlima.github.io/claude/">Open Balcão Pronto</a>
+<section class="tudo" id="tudo">
+  <h2>Tudo o que eu faço</h2>
+  <div class="grupos">
+    <div><h3>Ambientes e design</h3><ul>
+      <li><a href="https://digitalrobertlima.github.io/galaxy/">Projetos de ambientes</a> Meu portfólio de estudos e detalhamentos</li>
+      <li><a href="https://digitalrobertlima.github.io/recrutamento-rdesk/">RDESK Design</a> Projeto 3D, gravação a laser e impressos</li>
+      <li><a href="soberania/">Ambientes Soberanos</a> Diagnóstico do espaço e da presença digital</li>
+    </ul></div>
+    <div><h3>Para o comércio</h3><ul>
+      <li><a href="https://digitalrobertlima.github.io/claude/">Balcão Pronto</a> Recibos, Pix e pedidos por WhatsApp</li>
+      <li><a href="https://digitalrobertlima.github.io/pedidos-fila/">Pedido na Fila</a> Cardápio no celular e painel do caixa</li>
+      <li><a href="https://digitalrobertlima.github.io/gerador-qr-code-pix/">RDESK Pix</a> QR Code Pix sem cadastro</li>
+      <li><a href="store-finder/" hreflang="en">Store Finder</a> Busca de lojas virtuais, em inglês</li>
+    </ul></div>
+    <div><h3>Dinheiro digital</h3><ul>
+      <li><a href="https://digitalrobertlima.github.io/xBRL/">BRLS</a> Um real digital na rede Polygon</li>
+      <li><a href="https://digitalrobertlima.github.io/xBRL/caixa/">Caixa Forte</a> Carteira em que só você tem a chave</li>
+      <li><a href="https://digitalrobertlima.github.io/brls-entregas/">BRLS Entregas</a> Entregue e receba na hora</li>
+      <li><a href="https://digitalrobertlima.github.io/jornada/">Jornada</a> App para sair das dívidas</li>
+      <li><a href="https://www.youtube.com/@guruinvestidorbrasil">Guru Investidor</a> Meu canal no YouTube</li>
+    </ul></div>
+    <div><h3>Sites e experiências</h3><ul>
+      <li><a href="https://focinhosamados.com.br/">Focinhos Amados</a> Banho e tosa em Belo Horizonte</li>
+      <li><a href="https://digitalrobertlima.github.io/atrevidas/">Atrevidas</a> Página do livro de Paula Quinaud</li>
+      <li><a href="https://digitalrobertlima.github.io/anas-poesia/">Anas, poesia e outras urgências</a> Outro livro da autora</li>
+      <li><a href="https://digitalrobertlima.github.io/games/">Módulo</a> Um fliperama de bolso com dez jogos</li>
+    </ul></div>
   </div>
 </section>
 </main>
-<footer><div class="band">
-  <div><h2>Robert Macedo Lima</h2><p>I work from Brazil and make small tools that do one job and say plainly what they cost.</p></div>
-  <div><h3>Questions or a missing app?</h3><p>Write on the Issues tab of <a href="https://apify.com/rmacedo_dev/shopify-woocommerce-store-finder/issues">Store Finder on Apify</a>.</p></div>
-  <div lang="pt-BR"><h3>Fala português?</h3><p>Conheça meu trabalho com <a href="soberania/">ambientes e presença digital</a>.</p></div>
-  <p class="note">Independent work, not affiliated with Shopify, WooCommerce, Google or Apify. The list of popular sites is the <a href="https://github.com/zakird/crux-top-lists">Chrome UX Report top million</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-</div></footer>
-<script src="assets/street.js"></script>
+
+<footer class="contato" id="contato">
+  <img src="assets/robert-sentado.jpg" width="928" height="1120" loading="lazy" alt="Robert sorrindo, sentado em uma poltrona de madeira entalhada">
+  <div class="texto">
+    <h2>Agora me conte a sua</h2>
+    <p>Para trabalho remoto, projeto ou parceria, me chame. Eu mesmo respondo.</p>
+    <nav aria-label="Contato">
+      <a class="botao" href="https://wa.me/5531982313684?text=Oi%2C%20Robert!%20Vi%20a%20sua%20p%C3%A1gina%20e%20quero%20conversar.">Conversar no WhatsApp</a>
+      <a href="https://www.instagram.com/robertlimadesign/">Instagram</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>
