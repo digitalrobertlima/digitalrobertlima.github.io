@@ -26,8 +26,8 @@ nav .botao:hover{background:var(--rosa)}
 .capa .texto p{max-width:22em}
 
 .defs{position:absolute}
-.historia{--linha:#d98a8c;position:relative;padding-bottom:clamp(64px,8vw,120px);background:repeating-linear-gradient(45deg,#ffffff0b 0 1px,#0000 1px 4px),repeating-linear-gradient(-45deg,#00000024 0 1px,#0000 1px 4px),var(--vinho)}
-.lapela{display:block;width:min(1000px,100vw);margin:-1px auto 0}
+.historia{--linha:#d98a8c;position:relative;overflow:clip;padding-bottom:clamp(64px,8vw,120px);background:repeating-linear-gradient(45deg,#ffffff0b 0 1px,#0000 1px 4px),repeating-linear-gradient(-45deg,#00000024 0 1px,#0000 1px 4px),var(--vinho)}
+.lapela{display:block;width:min(1000px,100vw);margin:-1px calc(50% - min(500px,50vw)) 0}
 .capitulo{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:0 clamp(20px,3.4vw,52px);align-items:center;padding-block:clamp(36px,4.6vw,68px)}
 .capitulo::before,.capitulo::after{content:"";position:absolute;top:0;bottom:0;left:50%}
 .capitulo::before{border-left:2px solid #4a0c17}
@@ -58,7 +58,7 @@ nav .botao:hover{background:var(--rosa)}
 .historia .largo{grid-template-columns:minmax(0,1fr);justify-items:center;row-gap:30px;padding-block:clamp(48px,5vw,76px)}
 .historia .largo>*{grid-row:auto;grid-column:1}
 .largo .abotoa{order:-1}
-.largo p{max-width:33em;text-align:center;position:relative;z-index:1;background:var(--vinho);padding:10px 26px}
+.largo p{max-width:33em;text-align:center;position:relative;z-index:1;padding:0}
 .largo .arte{width:100%;max-width:1060px;position:relative;z-index:1}
 .dupla{position:relative;padding:0 12% 40px 0}
 .dupla .fone{position:absolute;right:0;bottom:0;width:27%}
@@ -101,3 +101,6 @@ li a:hover{text-decoration-color:var(--rosa);text-decoration-thickness:1px}
 }
 @media(max-width:480px){.grupos{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(min-width:761px){
+  .capitulo.largo::before,.capitulo.largo::after{bottom:auto;height:60px}
+}
