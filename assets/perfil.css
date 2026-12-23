@@ -25,22 +25,58 @@ nav .botao:hover{background:var(--rosa)}
 .texto p{font-size:20px;max-width:30em;margin:26px 0 24px}
 .capa .texto p{max-width:22em}
 
-.historia{background:var(--vinho);padding-block:clamp(64px,9vw,136px)}
-.historia p{font:400 clamp(25px,2.9vw,40px)/1.34 Newsreader,Georgia,serif;letter-spacing:-.012em;max-width:26em;margin:0 0 1.1em;text-wrap:pretty}
-.historia p:nth-child(even){margin-left:auto}
-.historia p:last-child{margin-bottom:0}
-.historia a{text-decoration-color:var(--rosa)}
-.historia a:hover{color:var(--rosa)}
+.defs{position:absolute}
+.historia{--linha:#d98a8c;position:relative;padding-bottom:clamp(64px,8vw,120px);background:repeating-linear-gradient(45deg,#ffffff0b 0 1px,#0000 1px 4px),repeating-linear-gradient(-45deg,#00000024 0 1px,#0000 1px 4px),var(--vinho)}
+.lapela{display:block;width:min(1000px,100vw);margin:-1px auto 0}
+.capitulo{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:0 clamp(20px,3.4vw,52px);align-items:center;padding-block:clamp(36px,4.6vw,68px)}
+.capitulo::before,.capitulo::after{content:"";position:absolute;top:0;bottom:0;left:50%}
+.capitulo::before{border-left:2px solid #4a0c17}
+.capitulo::after{margin-left:9px;border-left:2px dashed var(--linha);opacity:.75}
+.capitulo p{font:400 clamp(23px,2.4vw,35px)/1.32 Newsreader,Georgia,serif;letter-spacing:-.01em;margin:0;text-wrap:pretty}
+.abotoa{position:relative;z-index:1;width:48px;height:48px}
+.capitulo>*{grid-row:1}
+@media(min-width:761px){
+  .capitulo:nth-of-type(even):not(.largo) p{grid-column:3}
+  .capitulo:nth-of-type(even):not(.largo) .abotoa{grid-column:2}
+  .capitulo:nth-of-type(even):not(.largo) .arte{grid-column:1}
+}
+.historia p a{text-decoration-color:var(--rosa)}
+.historia p a:hover{color:var(--rosa)}
+.arte>svg{display:block;width:100%;height:auto;box-shadow:0 18px 40px #1c040899}
+.janela{background:#0d0a0a;padding:16px 22px 26px;box-shadow:0 18px 40px #1c040899;border-radius:10px}
+.janela i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;background:#b23244}
+.janela i+i{background:#c79a56}.janela i+i+i{background:#6d8a57}
+.janela pre{margin:18px 0 0;font:500 clamp(14px,1.45vw,20px)/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+.janela b{color:#c79a56;font-weight:500}.janela s{color:#e8788a;text-decoration:none}.janela u{color:#a9c98f;text-decoration:none}
+.janela em{display:inline-block;width:.6em;height:1.1em;margin-left:4px;vertical-align:-.2em;background:var(--claro)}
+.fone,.tela{display:block;transition:translate .25s}
+.fone:hover,.tela:hover{translate:0 -8px}
+.fone img{width:100%;height:auto;border:5px solid #120c0b;border-radius:24px;box-shadow:0 0 0 1px #6b5550,0 18px 36px #1c0408a6}
+.tela img{width:100%;height:auto;border:5px solid #120c0b;border-top-width:16px;border-radius:10px;box-shadow:0 0 0 1px #6b5550,0 18px 36px #1c0408a6}
+.leque{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px);padding-bottom:36px}
+.leque .fone:nth-child(even){margin-top:36px;margin-bottom:-36px}
+.historia .largo{grid-template-columns:minmax(0,1fr);justify-items:center;row-gap:30px;padding-block:clamp(48px,5vw,76px)}
+.historia .largo>*{grid-row:auto;grid-column:1}
+.largo .abotoa{order:-1}
+.largo p{max-width:33em;text-align:center;position:relative;z-index:1;background:var(--vinho);padding:10px 26px}
+.largo .arte{width:100%;max-width:1060px;position:relative;z-index:1}
+.dupla{position:relative;padding:0 12% 40px 0}
+.dupla .fone{position:absolute;right:0;bottom:0;width:27%}
+.dupla .fone img{border-radius:16px;border-width:4px}
 
 .tudo{padding-block:clamp(64px,8vw,120px)}
 .grupos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 36px;margin-top:52px}
-h3{margin:0 0 14px;font-size:17px;font-weight:600;color:var(--rosa)}
+h3{margin:0 0 24px;padding-bottom:12px;border-bottom:2px dashed #8a1c2b;font-size:17px;font-weight:600;color:var(--rosa)}
 ul{list-style:none;margin:0;padding:0}
-li{color:#c9b8b4;font-size:16px;line-height:1.4;padding-block:9px}
-li a{display:block;width:fit-content;padding-top:4px;color:var(--claro);font:400 24px/1.2 Newsreader,Georgia,serif;text-decoration-color:#0000}
+li{position:relative;min-height:56px;margin-bottom:18px;padding-left:72px}
+li img,li svg{position:absolute;left:0;top:0;width:56px;height:56px;border-radius:12px;background:#f7ece8;box-shadow:0 0 0 1px #ffffff2e;transition:scale .2s}
+li a:hover img,li a:hover svg{scale:1.1}
+small{display:block;margin-top:3px;color:#c9b8b4;font-size:15px;line-height:1.35}
+li a{display:block;color:var(--claro);font:400 23px/1.15 Newsreader,Georgia,serif;text-decoration-color:#0000}
 li a:hover{text-decoration-color:var(--rosa);text-decoration-thickness:1px}
 
 .contato{background:#14100f}
+.contato::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:26px;background:radial-gradient(circle at 42% 36%,#fff0c9 0 2px,#d9ad66 3px,#8a5a26 8px,#0000 9px) 50% 50%/22px 22px repeat-x,linear-gradient(#5d2b14,#3a180b)}
 .contato img{left:0;object-position:50% 12%;-webkit-mask:linear-gradient(270deg,#0000,#000 30%);mask:linear-gradient(270deg,#0000,#000 30%)}
 .contato .texto{margin-left:auto;width:min(42%,520px)}
 
@@ -52,5 +88,16 @@ li a:hover{text-decoration-color:var(--rosa);text-decoration-thickness:1px}
   .texto p{font-size:18px;margin:18px 0 16px}
   h1{font-size:clamp(50px,16vw,76px)}
 }
+@media(max-width:760px){
+  .capitulo,.historia .largo{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:0 52px}
+  .historia .capitulo>*{grid-row:auto;grid-column:1}
+  .abotoa{order:-1;justify-self:center}
+  .capitulo::before,.capitulo::after{height:48px;bottom:auto;top:-52px}
+  .capitulo:first-of-type::before,.capitulo:first-of-type::after{display:none}
+  .capitulo p{font-size:23px}
+  .largo p{text-align:left;padding:0}
+  .leque{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .lapela{width:130vw;max-width:none;margin-inline:calc(50% - 65vw)}
+}
 @media(max-width:480px){.grupos{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
