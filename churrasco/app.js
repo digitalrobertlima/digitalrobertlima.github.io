@@ -1,0 +1,152 @@
+(() => {
+  const K = window.KIT, $ = i => document.getElementById(i), raiz = document.documentElement;
+  const telas = [...document.querySelectorAll('.tela')], canvas = $('cena'), ULT = telas.length - 1;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reais = v => 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d),)/g, '.').replace(',00', '');
+  const tem = typeof K.preco === 'number' && K.preco > 0;
+  const guardar = { ler(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, por(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
+  // De onde a pessoa veio: ?o=folha está no QR code da folha A4.
+  const origem = /[?&]o=folha\b/.test(location.search) ? 'folha' : '';
+
+  const $$ = q => [...document.querySelectorAll(q)], por = (q, t) => { const e = document.querySelector(q); if (e) e.textContent = t; };
+  $$('[data-pessoas]').forEach(e => e.textContent = K.pessoas);
+  por('[data-sobre]', !K.aberto ? 'Kits esgotados' : tem ? 'O kit completo' : 'O preço sai em breve');
+  por('[data-cada]', tem ? `Dá ${reais(K.preco / K.pessoas)} por pessoa` : `Serve ${K.pessoas} pessoas`);
+  por('[data-barra]', !K.aberto ? '' : tem ? reais(K.preco) : `${K.pessoas} pessoas`);
+  if (!K.aberto) { $('pedir').disabled = true; $('pedir').firstChild.textContent = 'Kits esgotados'; }
+  const slots = $$('.slot'), gigas = $$('.giga');
+  gigas[ULT].firstChild.textContent = tem ? reais(K.preco) : '31/12';
+
+  // ---------- posição na vitrine ----------
+  const CEU = ['#1f6fb5', '#1b6bb8', '#1a68b8', '#2269b4', '#2f69aa', '#3f5c9c', '#2a2358', '#101a48', '#040a24'], tema = document.querySelector('meta[name=theme-color]');
+  let cena = null, aberto = false, atual = -1;
+  const pos = () => Math.min(ULT, Math.max(0, scrollY / telas[0].offsetHeight));
+  const suave = v => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); };
+  const pintar = () => {
+    if (aberto) return;
+    const p = pos(), n = Math.round(p);
+    slots.forEach((s, i) => { const d = p - i, o = suave((.5 - Math.abs(d)) / .32); s.style.opacity = o; s.style.visibility = o ? 'visible' : 'hidden'; s.style.setProperty('--d', (-d * 40).toFixed(1) + 'px'); });
+    if (n !== atual) { atual = n; tema.content = CEU[n]; document.body.style.backgroundColor = CEU[n]; foto(n); }
+    if (cena) { cena.ir(p); vidrosDaTela(p); }
+  };
+  // O cartão de vidro some e volta junto com o texto.
+  const vidrosDaTela = p => { vidros(); cena.forca(suave((.5 - Math.abs(p - Math.round(p))) / .32)); };
+  let marcado = false;
+  addEventListener('scroll', () => { if (!marcado) { marcado = true; requestAnimationFrame(() => { marcado = false; pintar(); }); } }, { passive: true });
+
+  // ---------- medidas: o vidro é desenhado no 3D exatamente atrás de cada caixa da página ----------
+  const caixa = e => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
+  const solto = e => ({ x: e.offsetLeft, y: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight });
+  const retGiga = () => solto(gigas[0]);
+  // A comida cobre a parte de baixo das letras e entra um pouco atrás do cartão de vidro.
+  const areas = () => slots.map((s, i) => { const g = solto(s.querySelector('.giga')), c = solto(s.querySelector('.aviso')), y = g.y + g.h * .52, w = Math.min(innerWidth, 620); return { x: (innerWidth - w) / 2, y, w, h: c.y + c.h * .3 - y }; });
+  const areaPedido = () => { const p = caixa($('palco')), a = { x: (innerWidth - Math.min(innerWidth, 560)) / 2, y: p.y, w: Math.min(innerWidth, 560), h: Math.max(1, p.h + 14) }; return telas.map(() => a); };
+  const ESCURO = [.03, .07, .12, .46], FOLHA = [.02, .05, .12, .6];
+  const vidros = () => {
+    if (!cena) return;
+    if (aberto) { const f = caixa($('folha')); cena.vidros([{ ...f, raio: 34, cor: FOLHA, lod: 4 }, { ...caixa($('volta')), raio: 30, cor: ESCURO, lod: 2.4 }]); return; }
+    const c = solto(slots[Math.max(0, atual)].querySelector('.aviso')); cena.vidros([{ ...c, raio: 28, cor: ESCURO, lod: 3.2 }]);
+  };
+  const ajustar = () => { const a = aberto ? areaPedido() : areas(); if (cena) { cena.areas(a); cena.lugarLetras(retGiga()); if (!aberto) cena.ir(pos()); vidros(); } else posFotos(a); gigaCss(); };
+  // Sem 3D, as letras gigantes são texto comum esticado para a mesma caixa.
+  const gigaCss = () => gigas.forEach(g => { const s = g.firstChild; s.style.transform = 'none'; const w = s.offsetWidth, h = s.offsetHeight * .7; if (!w) return; let x = g.offsetWidth / w, y = g.offsetHeight / h; x = Math.min(x, y * .95); y = Math.min(y, x * 2.3); s.style.transform = `translate(-50%,-50%) scale(${x},${y})`; });
+  let esp, larg = innerWidth; addEventListener('resize', () => { clearTimeout(esp); esp = setTimeout(() => { if (cena && Math.abs(innerWidth - larg) > 40) letras(); larg = innerWidth; ajustar(); pintar(); }, 120); });
+  const letras = () => cena.letras(gigas.map(g => g.textContent), 'Giga', retGiga());
+
+  // ---------- fotos: aparecem antes do 3D e ficam no lugar dele em celular sem suporte ----------
+  const fotos = {}; let semCena = false;
+  const foto = n => {
+    if (cena) return;
+    $('fundo').dataset.hora = n < 5 ? 'dia' : n < 7 ? 'tarde' : 'noite';
+    const k = n === ULT ? 0 : n;
+    if (!fotos[k] && (k === 0 || semCena)) { const im = new Image(); im.alt = ''; im.src = `img/p${k}.webp`; $('fotos').append(im); fotos[k] = im; posFotos(aberto ? areaPedido() : areas()); }
+    Object.keys(fotos).forEach(q => fotos[q].classList.toggle('on', +q === k));
+  };
+  const posFotos = a => Object.keys(fotos).forEach(q => { const r = { ...a[q] }, s = fotos[q].style, d = aberto ? 0 : retGiga().h * .34; r.y += d; r.h -= d; s.left = r.x + 'px'; s.top = r.y + 'px'; s.width = r.w + 'px'; s.height = r.h + 'px'; });
+
+  const ligar3D = () => {
+    let ok = false; try { ok = !!document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+    const eco = navigator.connection && navigator.connection.saveData;
+    if (!ok || eco) { semCena = true; foto(Math.max(0, atual)); return; }
+    const s = document.createElement('script'); s.src = 'cena.min.js';
+    const falha = () => { cena = null; semCena = true; document.body.classList.remove('com3d'); $('fotos').hidden = false; foto(Math.max(0, atual)); };
+    s.onerror = falha;
+    s.onload = async () => {
+      try {
+        const c = window.Cena3D.criar(canvas, { parado: calmo }); await c.montar();
+        if (document.fonts) await document.fonts.load('800 100px Giga', '31/12 kg').catch(() => {});
+        cena = c; ajustar(); letras(); c.mostrarLetras(!aberto); c.ir(aberto ? ULT : pos()); vidros(); c.ligar(); document.body.classList.add('com3d'); $('fotos').hidden = true;
+        canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); c.desligar(); falha(); });
+        document.addEventListener('visibilitychange', () => { if (cena) document.hidden ? c.desligar() : c.ligar(); });
+      } catch (e) { console.error(e); falha(); }
+    };
+    document.body.append(s);
+  };
+
+  // Arrastar para o lado gira a peça. Para cima e para baixo continua rolando a tela.
+  let px = null; 
+  $('vitrine').addEventListener('pointerdown', e => px = e.clientX);
+  addEventListener('pointermove', e => { if (px === null || !cena) return; cena.girar((e.clientX - px) * .011); px = e.clientX; });
+  ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => px = null));
+
+  // ---------- pedido: uma pergunta por tela ----------
+  const P = Object.assign({ q: 1, nome: '', rua: '', hora: '' }, guardar.ler('churrasco-pedido'));
+  P.q = Math.min(K.maximo, Math.max(1, P.q | 0));
+  const PASSOS = ['q', 'nome', 'rua', 'hora', 'fim', 'foi']; let passo = 0;
+  const kits = () => P.q === 1 ? '1 kit' : P.q + ' kits', gente = () => P.q * K.pessoas + ' pessoas';
+  const mensagem = () => [
+    'Oi! Quero o *Churrasco da Virada* 🔥', '',
+    `*Pedido:* ${kits()} (${gente()})`, `*Nome:* ${P.nome}`, `*Endereço:* ${P.rua}`, `*Melhor horário em 31/12:* ${P.hora}`,
+    `*Total:* ${tem ? reais(K.preco * P.q) : 'a confirmar'}`, ...(origem ? ['', 'Vi na folha com QR code.'] : []),
+  ].join('\n');
+  const link = () => `https://wa.me/${K.whatsapp}?text=${encodeURIComponent(mensagem())}`;
+  const campo = (id, rot, ac, dica) => `<label for="c-${id}">${rot}</label><input type="text" id="c-${id}" name="${id}" autocomplete="${ac}" autocapitalize="words" enterkeyhint="next" maxlength="90" placeholder="${dica}"><p class="erro" id="erro" role="alert"></p><button class="vai">Continuar</button>`;
+  const T = {
+    q: () => `<h2 id="pergunta" tabindex="-1">Quantos kits?</h2><div class="conta"><button type="button" data-m="-1" aria-label="Menos um kit">−</button><output aria-live="polite" id="nq"></output><button type="button" data-m="1" aria-label="Mais um kit">+</button></div><button class="vai">Continuar</button>`,
+    nome: () => `<h2 id="pergunta" tabindex="-1">Qual é o seu nome?</h2>` + campo('nome', 'Nome', 'name', 'Como te chamam'),
+    rua: () => `<h2 id="pergunta" tabindex="-1">Onde você mora?</h2>` + campo('rua', 'Rua, número e complemento', 'street-address', 'Rua, número, casa'),
+    hora: () => `<h2 id="pergunta" tabindex="-1">Melhor horário no dia 31?</h2><div class="op">${['De manhã', 'No começo da tarde', 'Qualquer horário'].map(h => `<button type="button" data-h="${h}" aria-pressed="${P.hora === h}">${h}</button>`).join('')}</div>`,
+    fim: () => `<h2 id="pergunta" tabindex="-1">Confere o pedido</h2><dl>${[['Kit', `${kits()}, ${gente()}`], ['Nome', P.nome], ['Endereço', P.rua], ['Horário', P.hora], ['Total', '']].map(([a]) => `<div><dt>${a}</dt><dd></dd></div>`).join('')}</dl><p>O pedido só vale depois que eu confirmar com você no WhatsApp.</p><a class="vai zap" id="zap" target="_blank" rel="noopener">Enviar no WhatsApp</a>`,
+    foi: () => `<h2 id="pergunta" tabindex="-1">Falta tocar em enviar</h2><p>Seu pedido está escrito no WhatsApp. Toque em enviar lá para ele chegar.</p><a class="vai zap" id="zap" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a><button type="button" class="leve" id="copiar">Copiar o pedido</button>`,
+  };
+  const conta = () => { $('nq').innerHTML = `<b>${P.q}</b>serve ${gente()}${tem ? `<br>${reais(K.preco * P.q)}` : ''}`; document.querySelectorAll('[data-m]').forEach(b => b.disabled = +b.dataset.m < 0 ? P.q <= 1 : P.q >= K.maximo); };
+  const desenhar = foco => {
+    const n = PASSOS[passo], f = $('folha'); f.innerHTML = T[n](); f.style.animation = 'none'; void f.offsetWidth; f.style.animation = ''; f.scrollTop = 0;
+    $('trilho').innerHTML = PASSOS.slice(0, 5).map((_, i) => `<i class="${i <= passo ? 'f' : ''}"></i>`).join('');
+    if (n === 'q') conta();
+    const c = $('c-' + n); if (c) c.value = P[n];
+    if (n === 'fim') { const d = f.querySelectorAll('dd'); [`${kits()}, ${gente()}`, P.nome, P.rua, P.hora, tem ? reais(K.preco * P.q) : 'Preço sai em breve'].forEach((t, i) => d[i].textContent = t); }
+    if ($('zap')) $('zap').href = link();
+    ajustar(); if (cena) { cena.ir(ULT); cena.forca(1); }
+    if (foco) (c || $('pergunta')).focus({ preventScroll: true });
+  };
+  // Cada pergunta entra no histórico, então o gesto de voltar do celular volta uma pergunta.
+  const irPara = n => { passo = n; try { history.pushState({ passo: n }, ''); } catch (e) {} desenhar(true); };
+  let guarda = 0;
+  const abrir = () => { guarda = scrollY; aberto = true; $('frente').hidden = true; if (cena) cena.mostrarLetras(false); $('pedido').hidden = false; document.body.style.overflow = 'hidden'; raiz.style.scrollSnapType = 'none'; tema.content = CEU[ULT]; document.body.style.backgroundColor = CEU[ULT]; foto(ULT); };
+  const fechar = () => { aberto = false; $('frente').hidden = false; if (cena) cena.mostrarLetras(true); $('pedido').hidden = true; document.body.style.overflow = ''; scrollTo(0, guarda); raiz.style.scrollSnapType = ''; atual = -1; ajustar(); pintar(); $('pedir').focus({ preventScroll: true }); };
+  $('pedir').onclick = () => { abrir(); irPara(0); };
+  $('volta').onclick = () => { if (history.state && 'passo' in history.state) history.back(); else if (passo) { passo--; desenhar(true); } else fechar(); };
+  addEventListener('popstate', e => { const s = e.state; if (s && 'passo' in s) { if (!aberto) abrir(); passo = s.passo; desenhar(true); } else if (aberto) fechar(); });
+  $('folha').addEventListener('submit', e => {
+    e.preventDefault(); const n = PASSOS[passo], c = $('c-' + n);
+    if (c) { const t = c.value.trim().replace(/\s+/g, ' '); if (t.length < 2 || (n === 'rua' && !/\d|s\/?n/i.test(t))) { $('erro').textContent = n === 'rua' ? 'Escreva a rua e o número da casa.' : 'Escreva o seu nome.'; c.setAttribute('aria-invalid', 'true'); c.focus(); return; } P[n] = t; guardar.por('churrasco-pedido', P); }
+    if (passo < 4) irPara(passo + 1);
+  });
+  $('folha').addEventListener('click', e => {
+    const b = e.target.closest('button,a'); if (!b) return;
+    if (b.dataset.m) { P.q = Math.min(K.maximo, Math.max(1, P.q + +b.dataset.m)); guardar.por('churrasco-pedido', P); conta(); if (cena) cena.girar(.12 * b.dataset.m); }
+    else if (b.dataset.h) { P.hora = b.dataset.h; guardar.por('churrasco-pedido', P); irPara(passo + 1); }
+    else if (b.id === 'zap' && PASSOS[passo] === 'fim') setTimeout(() => irPara(5), 700);
+    else if (b.id === 'copiar') { const ok = () => b.textContent = 'Pedido copiado'; const velho = () => { const t = document.createElement('textarea'); t.value = mensagem(); t.style.position = 'fixed'; t.style.opacity = 0; document.body.append(t); t.select(); t.setSelectionRange(0, 9999); let r = false; try { r = document.execCommand('copy'); } catch (x) {} t.remove(); b.textContent = r ? 'Pedido copiado' : 'Não consegui copiar'; }; navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(mensagem()).then(ok, velho) : velho(); }
+  });
+  // Teclado do iPhone cobre a parte de baixo: o pedido encolhe para o campo ficar à vista.
+  if (window.visualViewport) { const vv = visualViewport, t = () => { if (!aberto) return; const tecl = innerHeight - vv.height > 120, p = $('pedido'); p.style.height = tecl ? vv.height + 'px' : ''; p.style.transform = tecl ? `translateY(${vv.offsetTop}px)` : ''; ajustar(); }; vv.addEventListener('resize', t); vv.addEventListener('scroll', t); }
+
+  if (history.state && 'passo' in history.state) { try { history.replaceState(null, ''); } catch (e) {} }
+  pintar(); ajustar();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { ajustar(); pintar(); });
+  requestAnimationFrame(() => setTimeout(ligar3D, 30));
+  window.__v = { get cena() { return cena; } };
+})();
