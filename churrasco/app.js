@@ -13,6 +13,8 @@
   $$('[data-pessoas]').forEach(e => e.textContent = K.pessoas);
   por('[data-sobre]', !K.aberto ? 'Kits esgotados' : tem ? 'O kit completo' : 'O preço sai em breve');
   por('[data-cada]', tem ? `Dá ${reais(K.preco / K.pessoas)} por pessoa` : `Serve ${K.pessoas} pessoas`);
+  const TX = K.entrega || [], LIMITE = TX.length ? TX[TX.length - 1][0] : 0, faixa = TX.length ? `${reais(TX[0][1])} a ${reais(TX[TX.length - 1][1])}` : '';
+  por('[data-taxas]', faixa ? `Entrega de ${faixa}.` : '');
   por('[data-barra]', !K.aberto ? '' : tem ? reais(K.preco) : `${K.pessoas} pessoas`);
   if (!K.aberto) { $('pedir').disabled = true; $('pedir').firstChild.textContent = 'Kits esgotados'; }
   const slots = $$('.slot'), gigas = $$('.giga');
@@ -69,7 +71,7 @@
     let ok = false; try { ok = !!document.createElement('canvas').getContext('webgl2'); } catch (e) {}
     const eco = navigator.connection && navigator.connection.saveData;
     if (!ok || eco) { semCena = true; foto(Math.max(0, atual)); return; }
-    const s = document.createElement('script'); s.src = 'cena.min.js?v=4';
+    const s = document.createElement('script'); s.src = 'cena.min.js?v=5';
     const falha = () => { cena = null; semCena = true; document.body.classList.remove('com3d'); $('fotos').hidden = false; foto(Math.max(0, atual)); };
     s.onerror = falha;
     s.onload = async () => {
@@ -96,11 +98,18 @@
   const PASSOS = ['q', 'nome', 'rua', 'bairro', ...(K.mapa ? ['mapa'] : []), 'hora', 'fim', 'foi'], FIM = PASSOS.indexOf('fim'); let passo = 0;
   const kits = () => P.q === 1 ? '1 kit' : P.q + ' kits', gente = () => P.q * K.pessoas + ' pessoas';
   const temPonto = () => !!K.mapa && Array.isArray(P.ponto) && P.ponto.length === 2;
+  // Distância estimada: linha reta entre os dois pontos, aumentada porque ninguém anda em linha reta.
+  const km = p => { if (!K.origem || !p) return null; const r = Math.PI / 180, [a, b] = K.origem, s = Math.sin((p[0] - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(p[0] * r) * Math.sin((p[1] - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(s)) * (K.voltas || 1); };
+  const taxaDe = d => { const f = d === null ? null : TX.find(t => d <= t[0]); return f ? f[1] : null; };
+  const diz = d => 'cerca de ' + (d < .975 ? Math.max(50, Math.round(d * 20) * 50) + ' m' : d.toFixed(1).replace('.', ',') + ' km');
+  const entrega = () => { const d = temPonto() ? km(P.ponto) : null, v = taxaDe(d); return { v, txt: v === null ? 'a confirmar' + (faixa ? `, de ${faixa}` : '') : `${reais(v)} (${diz(d)})` }; };
+  const valorKits = () => tem ? reais(K.preco * P.q) : 'a confirmar';
+  const total = () => { const e = entrega(); return !tem ? 'a confirmar' : e.v === null ? `${reais(K.preco * P.q)} + entrega` : reais(K.preco * P.q + e.v); };
   const endereco = () => P.rua + (P.compl ? ', ' + P.compl : '');
   const mensagem = () => [
     'Oi! Quero o *Churrasco da Virada* 🔥', '',
     `*Pedido:* ${kits()} (${gente()})`, `*Nome:* ${P.nome}`, `*Endereço:* ${endereco()}`, `*Bairro:* ${P.bairro}`, ...(temPonto() ? [`*Ponto no mapa:* https://www.google.com/maps?q=${P.ponto.join(',')}`] : []), `*Melhor horário em 31/12:* ${P.hora}`,
-    `*Total:* ${tem ? reais(K.preco * P.q) : 'a confirmar'}`, '', 'Sei que nada vai pronto: recebo os ingredientes e preparo em casa.', ...(origem ? ['', 'Vi na folha com QR code.'] : []),
+    `*${P.q > 1 ? 'Kits' : 'Kit'}:* ${valorKits()}`, `*Entrega:* ${entrega().txt}`, `*Total:* ${total()}`, '', 'Sei que nada vai pronto: recebo os ingredientes e preparo em casa.', ...(origem ? ['', 'Vi na folha com QR code.'] : []),
   ].join('\n');
   const link = () => `https://wa.me/${K.whatsapp}?text=${encodeURIComponent(mensagem())}`;
   const entrada = (id, rot, ac, dica) => `<label for="c-${id}">${rot}</label><input type="text" id="c-${id}" name="${id}" autocomplete="${ac}" autocapitalize="words" enterkeyhint="next" maxlength="90" placeholder="${dica}">`;
@@ -112,7 +121,7 @@
     bairro: () => `<h2 id="pergunta" tabindex="-1">Qual é o bairro?</h2>` + campo('bairro', 'Bairro', 'address-level3', 'Nome do bairro'),
     mapa: () => `<h2 id="pergunta" tabindex="-1">Marque sua casa</h2><div id="caixamapa"><div id="mapa"></div><svg id="pino" viewBox="0 0 40 52" width="40" height="52" aria-hidden="true"><path d="M20 1C9.5 1 1.5 9 1.5 19.3 1.5 32 20 51 20 51s18.5-19 18.5-31.700C38.5 9 30.5 1 20 1z" fill="#e6321f" stroke="#fff" stroke-width="2.5"/><circle cx="20" cy="19" r="7" fill="#fff"/></svg></div><p id="dica" role="status"></p><button type="button" class="meio" id="gps">Usar onde estou agora</button><button class="vai" id="okmapa">Minha casa é aqui</button><button type="button" class="leve" id="pular">Pular o mapa</button>`,
     hora: () => `<h2 id="pergunta" tabindex="-1">Melhor horário no dia 31?</h2><div class="op">${['De manhã', 'No começo da tarde', 'Qualquer horário'].map(h => `<button type="button" data-h="${h}" aria-pressed="${P.hora === h}">${h}</button>`).join('')}</div>`,
-    fim: () => `<h2 id="pergunta" tabindex="-1">Confere o pedido</h2><dl>${[['Kit', `${kits()}, ${gente()}`], ['Nome', P.nome], ['Endereço', ''], ['Bairro', ''], ...(K.mapa ? [['Mapa', '']] : []), ['Horário', P.hora], ['Total', '']].map(([a]) => `<div><dt>${a}</dt><dd></dd></div>`).join('')}</dl><p>Nada vai pronto: você prepara em casa. O pedido só vale depois que eu confirmar no WhatsApp.</p><a class="vai zap" id="zap" target="_blank" rel="noopener">Enviar no WhatsApp</a>`,
+    fim: () => `<h2 id="pergunta" tabindex="-1">Confere o pedido</h2><dl>${[['Kit', `${kits()}, ${gente()}`], ['Nome', P.nome], ['Endereço', ''], ['Horário', ''], ['Valor', ''], ['Entrega', ''], ['Total', '']].map(([a]) => `<div><dt>${a}</dt><dd></dd></div>`).join('')}</dl><p>Nada vai pronto: você prepara em casa. O pedido e a entrega só valem depois que eu confirmar no WhatsApp.</p><a class="vai zap" id="zap" target="_blank" rel="noopener">Enviar no WhatsApp</a>`,
     foi: () => `<h2 id="pergunta" tabindex="-1">Falta tocar em enviar</h2><p>Seu pedido está escrito no WhatsApp. Toque em enviar lá para ele chegar.</p><a class="vai zap" id="zap" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a><button type="button" class="leve" id="copiar">Copiar o pedido</button>`,
   };
   const conta = () => { $('nq').innerHTML = `<b>${P.q}</b>serve ${gente()}${tem ? `<br>${reais(K.preco * P.q)}` : ''}`; document.querySelectorAll('[data-m]').forEach(b => b.disabled = +b.dataset.m < 0 ? P.q <= 1 : P.q >= K.maximo); };
@@ -121,7 +130,7 @@
     $('trilho').innerHTML = PASSOS.slice(0, FIM + 1).map((_, i) => `<i class="${i <= passo ? 'f' : ''}"></i>`).join('');
     if (n === 'q') conta();
     const c = $('c-' + n); if (c) c.value = P[n]; if ($('c-compl')) $('c-compl').value = P.compl;
-    if (n === 'fim') { const d = f.querySelectorAll('dd'); [`${kits()}, ${gente()}`, P.nome, endereco(), P.bairro, ...(K.mapa ? [temPonto() ? 'Casa marcada' : 'Não marcado'] : []), P.hora, tem ? reais(K.preco * P.q) : 'Preço sai em breve'].forEach((t, i) => d[i].textContent = t); }
+    if (n === 'fim') { const d = f.querySelectorAll('dd'); [`${kits()}, ${gente()}`, P.nome, `${endereco()}, ${P.bairro}`, P.hora, tem ? valorKits() : 'Preço sai em breve', entrega().txt, total()].forEach((t, i) => d[i].textContent = t); }
     if ($('zap')) $('zap').href = link();
     if (n === 'mapa') abrirMapa(); else fecharMapa();
     ajustar(); if (cena) { cena.ir(ULT); cena.forca(1); }
@@ -136,7 +145,12 @@
     l.onload = () => document.body.append(s); l.onerror = s.onerror; document.head.append(l);
   }));
   const fecharMapa = () => { vez++; if (mapa) { mapa.remove(); mapa = null; } };
-  const perto = () => { const ok = !!mapa && mapa.getZoom() >= PERTO; $('okmapa').disabled = !ok; dica(ok ? 'Arraste o mapa até o pino ficar em cima da sua casa.' : 'Aproxime o mapa até ver a sua rua, ou use o botão abaixo.'); };
+  const perto = () => {
+    if (!mapa) return; const c = mapa.getCenter().wrap(), d = km([c.lat, c.lng]), longe = d !== null && LIMITE && d > LIMITE, ok = mapa.getZoom() >= PERTO;
+    $('okmapa').disabled = !ok || longe;
+    dica(!ok ? 'Aproxime o mapa até ver a sua rua, ou use o botão abaixo.' : longe ? `Aqui fica a ${diz(d)}. Por enquanto entrego até ${LIMITE} km. Se o pino não está na sua casa, arraste o mapa.`
+      : 'Deixe o pino em cima da sua casa.' + (d === null ? '' : ` Fica a ${diz(d)}: entrega de ${reais(taxaDe(d))}.`));
+  };
   const abrirMapa = async () => {
     fecharMapa(); const eu = vez; $('okmapa').disabled = true; dica('Abrindo o mapa...');
     try {
@@ -154,8 +168,8 @@
   const usarGps = b => {
     if (!mapa) return; if (!navigator.geolocation) { dica('Este navegador não mostra sua localização. Arraste o mapa até a sua casa.'); return; }
     const eu = vez; b.disabled = true; dica('Procurando você...');
-    navigator.geolocation.getCurrentPosition(p => { if (eu !== vez) return; b.disabled = false; mapa.setView([p.coords.latitude, p.coords.longitude], 18, { animate: false }); perto(); dica('Confira se o pino está na sua casa. Se não estiver, arraste o mapa.'); },
-      e => { if (eu !== vez) return; b.disabled = false; dica(e.code === 1 ? 'A localização está bloqueada. Arraste e aproxime o mapa até a sua casa.' : 'Não consegui achar você. Arraste e aproxime o mapa até a sua casa.'); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 });
+    navigator.geolocation.getCurrentPosition(p => { if (eu !== vez) return; b.disabled = false; mapa.setView([p.coords.latitude, p.coords.longitude], 18, { animate: false }); perto(); },
+      e => { if (eu !== vez) return; b.disabled = false; dica(e.code === 1 ? 'A localização está bloqueada. Arraste e aproxime o mapa até a sua casa.' : 'Não consegui achar você. Arraste e aproxime o mapa até a sua casa.'); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
   };
 
   // Cada pergunta entra no histórico, então o gesto de voltar do celular volta uma pergunta.
