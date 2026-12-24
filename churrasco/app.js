@@ -69,7 +69,7 @@
     let ok = false; try { ok = !!document.createElement('canvas').getContext('webgl2'); } catch (e) {}
     const eco = navigator.connection && navigator.connection.saveData;
     if (!ok || eco) { semCena = true; foto(Math.max(0, atual)); return; }
-    const s = document.createElement('script'); s.src = 'cena.min.js?v=2';
+    const s = document.createElement('script'); s.src = 'cena.min.js?v=4';
     const falha = () => { cena = null; semCena = true; document.body.classList.remove('com3d'); $('fotos').hidden = false; foto(Math.max(0, atual)); };
     s.onerror = falha;
     s.onload = async () => {
@@ -91,26 +91,28 @@
   ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => px = null));
 
   // ---------- pedido: uma pergunta por tela ----------
-  const P = Object.assign({ q: 1, nome: '', rua: '', compl: '', bairro: '', hora: '' }, guardar.ler('churrasco-pedido'));
+  const P = Object.assign({ q: 1, nome: '', rua: '', compl: '', bairro: '', ponto: null, hora: '' }, guardar.ler('churrasco-pedido'));
   P.q = Math.min(K.maximo, Math.max(1, P.q | 0));
-  const PASSOS = ['q', 'nome', 'rua', 'bairro', 'hora', 'fim', 'foi'], FIM = PASSOS.indexOf('fim'); let passo = 0;
+  const PASSOS = ['q', 'nome', 'rua', 'bairro', ...(K.mapa ? ['mapa'] : []), 'hora', 'fim', 'foi'], FIM = PASSOS.indexOf('fim'); let passo = 0;
   const kits = () => P.q === 1 ? '1 kit' : P.q + ' kits', gente = () => P.q * K.pessoas + ' pessoas';
+  const temPonto = () => !!K.mapa && Array.isArray(P.ponto) && P.ponto.length === 2;
   const endereco = () => P.rua + (P.compl ? ', ' + P.compl : '');
   const mensagem = () => [
     'Oi! Quero o *Churrasco da Virada* 🔥', '',
-    `*Pedido:* ${kits()} (${gente()})`, `*Nome:* ${P.nome}`, `*Endereço:* ${endereco()}`, `*Bairro:* ${P.bairro}`, `*Melhor horário em 31/12:* ${P.hora}`,
-    `*Total:* ${tem ? reais(K.preco * P.q) : 'a confirmar'}`, ...(origem ? ['', 'Vi na folha com QR code.'] : []),
+    `*Pedido:* ${kits()} (${gente()})`, `*Nome:* ${P.nome}`, `*Endereço:* ${endereco()}`, `*Bairro:* ${P.bairro}`, ...(temPonto() ? [`*Ponto no mapa:* https://www.google.com/maps?q=${P.ponto.join(',')}`] : []), `*Melhor horário em 31/12:* ${P.hora}`,
+    `*Total:* ${tem ? reais(K.preco * P.q) : 'a confirmar'}`, '', 'Sei que nada vai pronto: recebo os ingredientes e preparo em casa.', ...(origem ? ['', 'Vi na folha com QR code.'] : []),
   ].join('\n');
   const link = () => `https://wa.me/${K.whatsapp}?text=${encodeURIComponent(mensagem())}`;
   const entrada = (id, rot, ac, dica) => `<label for="c-${id}">${rot}</label><input type="text" id="c-${id}" name="${id}" autocomplete="${ac}" autocapitalize="words" enterkeyhint="next" maxlength="90" placeholder="${dica}">`;
   const campo = (id, rot, ac, dica, mais = '') => entrada(id, rot, ac, dica) + mais + `<p class="erro" id="erro" role="alert"></p><button class="vai">Continuar</button>`;
   const T = {
-    q: () => `<h2 id="pergunta" tabindex="-1">Quantos kits?</h2><div class="conta"><button type="button" data-m="-1" aria-label="Menos um kit">−</button><output aria-live="polite" id="nq"></output><button type="button" data-m="1" aria-label="Mais um kit">+</button></div><button class="vai">Continuar</button>`,
+    q: () => `<h2 id="pergunta" tabindex="-1">Quantos kits?</h2><div class="conta"><button type="button" data-m="-1" aria-label="Menos um kit">−</button><output aria-live="polite" id="nq"></output><button type="button" data-m="1" aria-label="Mais um kit">+</button></div><p class="cru">Vão os ingredientes, nada pronto. Você tempera, corta e assa.</p><button class="vai">Continuar</button>`,
     nome: () => `<h2 id="pergunta" tabindex="-1">Qual é o seu nome?</h2>` + campo('nome', 'Nome', 'name', 'Como te chamam'),
     rua: () => `<h2 id="pergunta" tabindex="-1">Onde você mora?</h2>` + campo('rua', 'Rua e número', 'address-line1', 'Rua e número da casa', entrada('compl', 'Complemento, se tiver', 'address-line2', 'Apartamento, bloco, casa dos fundos')),
     bairro: () => `<h2 id="pergunta" tabindex="-1">Qual é o bairro?</h2>` + campo('bairro', 'Bairro', 'address-level3', 'Nome do bairro'),
+    mapa: () => `<h2 id="pergunta" tabindex="-1">Marque sua casa</h2><div id="caixamapa"><div id="mapa"></div><svg id="pino" viewBox="0 0 40 52" width="40" height="52" aria-hidden="true"><path d="M20 1C9.5 1 1.5 9 1.5 19.3 1.5 32 20 51 20 51s18.5-19 18.5-31.700C38.5 9 30.5 1 20 1z" fill="#e6321f" stroke="#fff" stroke-width="2.5"/><circle cx="20" cy="19" r="7" fill="#fff"/></svg></div><p id="dica" role="status"></p><button type="button" class="meio" id="gps">Usar onde estou agora</button><button class="vai" id="okmapa">Minha casa é aqui</button><button type="button" class="leve" id="pular">Pular o mapa</button>`,
     hora: () => `<h2 id="pergunta" tabindex="-1">Melhor horário no dia 31?</h2><div class="op">${['De manhã', 'No começo da tarde', 'Qualquer horário'].map(h => `<button type="button" data-h="${h}" aria-pressed="${P.hora === h}">${h}</button>`).join('')}</div>`,
-    fim: () => `<h2 id="pergunta" tabindex="-1">Confere o pedido</h2><dl>${[['Kit', `${kits()}, ${gente()}`], ['Nome', P.nome], ['Endereço', ''], ['Bairro', ''], ['Horário', P.hora], ['Total', '']].map(([a]) => `<div><dt>${a}</dt><dd></dd></div>`).join('')}</dl><p>O pedido só vale depois que eu confirmar com você no WhatsApp.</p><a class="vai zap" id="zap" target="_blank" rel="noopener">Enviar no WhatsApp</a>`,
+    fim: () => `<h2 id="pergunta" tabindex="-1">Confere o pedido</h2><dl>${[['Kit', `${kits()}, ${gente()}`], ['Nome', P.nome], ['Endereço', ''], ['Bairro', ''], ...(K.mapa ? [['Mapa', '']] : []), ['Horário', P.hora], ['Total', '']].map(([a]) => `<div><dt>${a}</dt><dd></dd></div>`).join('')}</dl><p>Nada vai pronto: você prepara em casa. O pedido só vale depois que eu confirmar no WhatsApp.</p><a class="vai zap" id="zap" target="_blank" rel="noopener">Enviar no WhatsApp</a>`,
     foi: () => `<h2 id="pergunta" tabindex="-1">Falta tocar em enviar</h2><p>Seu pedido está escrito no WhatsApp. Toque em enviar lá para ele chegar.</p><a class="vai zap" id="zap" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a><button type="button" class="leve" id="copiar">Copiar o pedido</button>`,
   };
   const conta = () => { $('nq').innerHTML = `<b>${P.q}</b>serve ${gente()}${tem ? `<br>${reais(K.preco * P.q)}` : ''}`; document.querySelectorAll('[data-m]').forEach(b => b.disabled = +b.dataset.m < 0 ? P.q <= 1 : P.q >= K.maximo); };
@@ -119,21 +121,54 @@
     $('trilho').innerHTML = PASSOS.slice(0, FIM + 1).map((_, i) => `<i class="${i <= passo ? 'f' : ''}"></i>`).join('');
     if (n === 'q') conta();
     const c = $('c-' + n); if (c) c.value = P[n]; if ($('c-compl')) $('c-compl').value = P.compl;
-    if (n === 'fim') { const d = f.querySelectorAll('dd'); [`${kits()}, ${gente()}`, P.nome, endereco(), P.bairro, P.hora, tem ? reais(K.preco * P.q) : 'Preço sai em breve'].forEach((t, i) => d[i].textContent = t); }
+    if (n === 'fim') { const d = f.querySelectorAll('dd'); [`${kits()}, ${gente()}`, P.nome, endereco(), P.bairro, ...(K.mapa ? [temPonto() ? 'Casa marcada' : 'Não marcado'] : []), P.hora, tem ? reais(K.preco * P.q) : 'Preço sai em breve'].forEach((t, i) => d[i].textContent = t); }
     if ($('zap')) $('zap').href = link();
+    if (n === 'mapa') abrirMapa(); else fecharMapa();
     ajustar(); if (cena) { cena.ir(ULT); cena.forca(1); }
     if (foco) (c || $('pergunta')).focus({ preventScroll: true });
   };
+  // ---------- mapa: o pino fica parado no meio e a pessoa arrasta o mapa por baixo ----------
+  let mapa = null, pedeLeaflet = null, vez = 0;
+  const PERTO = 17, dica = t => { if ($('dica')) $('dica').textContent = t; };
+  const leaflet = () => pedeLeaflet || (pedeLeaflet = new Promise((ok, nao) => {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'leaflet.css';
+    const s = document.createElement('script'); s.src = 'leaflet.js'; s.onload = () => ok(window.L); s.onerror = () => { pedeLeaflet = null; s.remove(); nao(new Error('mapa')); };
+    l.onload = () => document.body.append(s); l.onerror = s.onerror; document.head.append(l);
+  }));
+  const fecharMapa = () => { vez++; if (mapa) { mapa.remove(); mapa = null; } };
+  const perto = () => { const ok = !!mapa && mapa.getZoom() >= PERTO; $('okmapa').disabled = !ok; dica(ok ? 'Arraste o mapa até o pino ficar em cima da sua casa.' : 'Aproxime o mapa até ver a sua rua, ou use o botão abaixo.'); };
+  const abrirMapa = async () => {
+    fecharMapa(); const eu = vez; $('okmapa').disabled = true; dica('Abrindo o mapa...');
+    try {
+      const L = await leaflet(); if (eu !== vez) return;
+      const c = temPonto() ? [...P.ponto, 18] : K.centro;
+      mapa = L.map('mapa', { zoomControl: false, attributionControl: true, maxZoom: 19, minZoom: 4 }).setView([c[0], c[1]], c[2]);
+      mapa.attributionControl.setPrefix(false);
+      L.control.zoom({ position: 'topright', zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar' }).addTo(mapa);
+      let ruins = 0, boas = 0;
+      L.tileLayer(K.mapa, { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' })
+        .on('tileload', () => boas++).on('tileerror', () => { if (++ruins > 3 && !boas) { $('okmapa').disabled = true; dica('O mapa não carregou. Você pode pular esta parte.'); } }).addTo(mapa);
+      mapa.on('moveend zoomend', () => { if (boas || ruins < 4) perto(); }); perto(); setTimeout(() => mapa && mapa.invalidateSize(), 350);
+    } catch (e) { if (eu === vez) dica('O mapa não carregou. Você pode pular esta parte.'); }
+  };
+  const usarGps = b => {
+    if (!mapa) return; if (!navigator.geolocation) { dica('Este navegador não mostra sua localização. Arraste o mapa até a sua casa.'); return; }
+    const eu = vez; b.disabled = true; dica('Procurando você...');
+    navigator.geolocation.getCurrentPosition(p => { if (eu !== vez) return; b.disabled = false; mapa.setView([p.coords.latitude, p.coords.longitude], 18, { animate: false }); perto(); dica('Confira se o pino está na sua casa. Se não estiver, arraste o mapa.'); },
+      e => { if (eu !== vez) return; b.disabled = false; dica(e.code === 1 ? 'A localização está bloqueada. Arraste e aproxime o mapa até a sua casa.' : 'Não consegui achar você. Arraste e aproxime o mapa até a sua casa.'); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 });
+  };
+
   // Cada pergunta entra no histórico, então o gesto de voltar do celular volta uma pergunta.
   const irPara = n => { passo = n; try { history.pushState({ passo: n }, ''); } catch (e) {} desenhar(true); };
   let guarda = 0;
   const abrir = () => { guarda = scrollY; aberto = true; $('frente').hidden = true; if (cena) cena.mostrarLetras(false); $('pedido').hidden = false; document.body.style.overflow = 'hidden'; raiz.style.scrollSnapType = 'none'; tema.content = CEU[ULT]; document.body.style.backgroundColor = CEU[ULT]; foto(ULT); };
-  const fechar = () => { aberto = false; $('frente').hidden = false; if (cena) cena.mostrarLetras(true); $('pedido').hidden = true; document.body.style.overflow = ''; scrollTo(0, guarda); raiz.style.scrollSnapType = ''; atual = -1; ajustar(); pintar(); $('pedir').focus({ preventScroll: true }); };
+  const fechar = () => { fecharMapa(); aberto = false; $('frente').hidden = false; if (cena) cena.mostrarLetras(true); $('pedido').hidden = true; document.body.style.overflow = ''; scrollTo(0, guarda); raiz.style.scrollSnapType = ''; atual = -1; ajustar(); pintar(); $('pedir').focus({ preventScroll: true }); };
   $('pedir').onclick = () => { abrir(); irPara(0); };
   $('volta').onclick = () => { if (history.state && 'passo' in history.state) history.back(); else if (passo) { passo--; desenhar(true); } else fechar(); };
   addEventListener('popstate', e => { const s = e.state; if (s && 'passo' in s) { if (!aberto) abrir(); passo = s.passo; desenhar(true); } else if (aberto) fechar(); });
   $('folha').addEventListener('submit', e => {
     e.preventDefault(); const n = PASSOS[passo], c = $('c-' + n);
+    if (n === 'mapa') { if (!mapa || $('okmapa').disabled) return; const q = mapa.getCenter().wrap(); P.ponto = [+q.lat.toFixed(6), +q.lng.toFixed(6)]; guardar.por('churrasco-pedido', P); }
     if (c) { const t = c.value.trim().replace(/\s+/g, ' '); if (t.length < 2 || (n === 'rua' && !/\d|s\/?n/i.test(t))) { $('erro').textContent = { rua: 'Escreva a rua e o número da casa.', bairro: 'Escreva o bairro.', nome: 'Escreva o seu nome.' }[n]; c.setAttribute('aria-invalid', 'true'); c.focus(); return; } P[n] = t; if (n === 'rua') P.compl = $('c-compl').value.trim().replace(/\s+/g, ' '); guardar.por('churrasco-pedido', P); }
     if (passo < FIM) irPara(passo + 1);
   });
@@ -141,6 +176,8 @@
     const b = e.target.closest('button,a'); if (!b) return;
     if (b.dataset.m) { P.q = Math.min(K.maximo, Math.max(1, P.q + +b.dataset.m)); guardar.por('churrasco-pedido', P); conta(); if (cena) cena.girar(.12 * b.dataset.m); }
     else if (b.dataset.h) { P.hora = b.dataset.h; guardar.por('churrasco-pedido', P); irPara(passo + 1); }
+    else if (b.id === 'gps') usarGps(b);
+    else if (b.id === 'pular') { P.ponto = null; guardar.por('churrasco-pedido', P); irPara(passo + 1); }
     else if (b.id === 'zap' && PASSOS[passo] === 'fim') setTimeout(() => irPara(FIM + 1), 700);
     else if (b.id === 'copiar') { const ok = () => b.textContent = 'Pedido copiado'; const velho = () => { const t = document.createElement('textarea'); t.value = mensagem(); t.style.position = 'fixed'; t.style.opacity = 0; document.body.append(t); t.select(); t.setSelectionRange(0, 9999); let r = false; try { r = document.execCommand('copy'); } catch (x) {} t.remove(); b.textContent = r ? 'Pedido copiado' : 'Não consegui copiar'; }; navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(mensagem()).then(ok, velho) : velho(); }
   });

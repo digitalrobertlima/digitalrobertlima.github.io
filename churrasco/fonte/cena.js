@@ -160,20 +160,32 @@ function farofa() {
   g.add(espalhar(new IcosahedronGeometry(.05, 0), mat({ roughness: .85 }), 520, (o, k) => { const r = Math.sqrt(rnd()) * .93, a = rnd(0, 6.283), x = Math.cos(a) * r, z = Math.sin(a) * r; o.position.set(x, alt(x, z) + rnd(-.01, .03), z); o.scale.set(rnd(.5, 1.5), rnd(.5, 1.2), rnd(.5, 1.4)); k.set([0xf6c65a, 0xe9ad3f, 0xffdb82, 0xcf8a2b, 0xf0b94e][Math.floor(rnd(0, 5))]); }));
   return g;
 }
-function vinagrete() {
-  const g = new Group(); g.add(tigela(0x8c2f1b));
-  const base = new Mesh(new CylinderGeometry(.95, .9, .06, 36), mat({ color: 0xa8321c, roughness: .15 })); base.position.y = .12; g.add(base);
-  g.add(espalhar(new BoxGeometry(.17, .15, .16), mat({ roughness: .18 }), 190, (o, k) => { const r = Math.sqrt(rnd()) * .85, a = rnd(0, 6.283); o.position.set(Math.cos(a) * r, .17 + .22 * (1 - r * r) + rnd(-.05, .05), Math.sin(a) * r); o.scale.setScalar(rnd(.7, 1.15)); const q = rnd(); if (q < .6) k.set(rnd() > .5 ? 0xe5301c : 0xf04a2a); else { k.set(0xfdf3ea); o.scale.y *= .5; } }));
-  g.add(espalhar(new BoxGeometry(.11, .02, .06), mat({ roughness: .5 }), 90, (o, k) => { const r = Math.sqrt(rnd()) * .88, a = rnd(0, 6.283); o.position.set(Math.cos(a) * r, .27 + .22 * (1 - r * r), Math.sin(a) * r); k.set(rnd() > .5 ? 0x2c8a2b : 0x57b03a); }));
-  return g;
+// O vinagrete vai para a pessoa fazer, por isso aparecem os ingredientes inteiros.
+function tomate(s) {
+  const g = new Group(), geo = new SphereGeometry(.5, 40, 28), verm = cor(0xe0301c), claro = cor(0xf4603a);
+  g.add(new Mesh(esculpir(geo, (p, k) => { const a = Math.atan2(p.z, p.x), r = Math.hypot(p.x, p.z) * 2, n = nuvem(p.x * 3 + s, p.y * 3, p.z * 3); k.copy(verm).lerp(claro, passo(.4, .75, n) * .6 + passo(.36, .48, p.y) * .3); const l = 1 + Math.cos(a * 5 + s) * .035 * r; p.x *= l; p.z *= l; p.y = p.y * .84 - passo(.45, 0, r) * (p.y > 0 ? .09 : 0); }), matV({ roughness: .16 })));
+  const verde = mat({ color: 0x3f8f2c, roughness: .6 });
+  for (let i = 0; i < 6; i++) { const f = new Mesh(new SphereGeometry(1, 8, 6), verde), a = i * 1.047; f.scale.set(.15, .018, .042); f.position.set(Math.cos(a) * .13, .375, Math.sin(a) * .13); f.rotation.set(0, -a, 0); g.add(f); }
+  const c = new Mesh(new CylinderGeometry(.022, .03, .13, 8), verde); c.position.y = .42; g.add(c); return g;
+}
+function cebola() {
+  const pf = new CatmullRomCurve3([[.001, -.5], [.16, -.48], [.42, -.3], [.53, 0], [.44, .28], [.2, .48], [.08, .62], [.06, .8], [.001, .82]].map(([x, y]) => new Vector3(x, y, 0))).getPoints(40).map(p => new Vector2(Math.max(.001, p.x), p.y));
+  const roxo = cor(0x8f2f6f), rosa = cor(0xd98abb), palha = cor(0xc79a5a);
+  return new Mesh(esculpir(new LatheGeometry(pf, 48), (p, k) => { const a = Math.atan2(p.z, p.x); k.copy(roxo).lerp(rosa, passo(.35, .95, Math.sin(a * 13 + Math.sin(p.y * 4) * .5) * .5 + .5) * .6).lerp(palha, passo(.46, .66, p.y) + passo(-.44, -.5, p.y) * .8); }), matV({ roughness: .22 }));
+}
+function cheiro() {
+  const g = new Group();
+  g.add(espalhar(new CylinderGeometry(.018, .022, 1.15, 5), mat({ roughness: .5 }), 26, (o, k) => { const a = rnd(-1, 1), z = rnd(-1, 1); o.position.set(a * .2, -.25, z * .12); o.rotation.set(z * .16, 0, -a * .3); k.set(rnd() > .5 ? 0x8cc653 : 0x5fa53a); }));
+  g.add(espalhar(new IcosahedronGeometry(.13, 0), mat({ roughness: .6 }), 150, (o, k) => { const a = rnd(0, 6.283), r = Math.sqrt(rnd()), y = rnd(0, .75); o.position.set(Math.cos(a) * r * (.3 + y * .42), .2 + y * (1 - r * .35), Math.sin(a) * r * .34); o.scale.set(rnd(.5, 1.1), rnd(.18, .4), rnd(.5, 1.1)); k.set([0x2f8a2b, 0x4aa83a, 0x237022, 0x6bbd45][Math.floor(rnd(0, 4))]); }));
+  const f = new Mesh(new TorusGeometry(.17, .035, 8, 24), mat({ color: 0xe6321f, roughness: .3 })); f.rotation.x = Math.PI / 2; f.scale.y = .72; f.position.y = -.22; g.add(f); return g;
 }
 function acomp() {
-  const g = new Group(), a = farofa(), b = vinagrete();
-  a.position.set(-.62, .82, -.1); a.rotation.set(.62, 0, .16); b.position.set(.6, -.72, .2); b.rotation.set(.62, 0, -.14); g.add(a, b);
-  const l = new Mesh(new SphereGeometry(.36, 24, 16), mat({ color: 0x5fae2e, roughness: .35 })); l.scale.set(1.18, 1, 1); l.position.set(1.12, .72, .1); g.add(l);
+  const g = new Group(), a = farofa(); a.position.set(-.62, .86, -.1); a.rotation.set(.62, 0, .16); g.add(a);
+  const por = (o, x, y, z, rx, rz, e) => { o.position.set(x, y, z); o.rotation.set(rx, 0, rz); o.scale.setScalar(e); g.add(o); };
+  por(cheiro(), 1.0, .72, -.1, .1, -.28, 1.08); por(tomate(1), -.88, -.72, .3, .5, .2, 1.12); por(tomate(4), .02, -1.12, .5, .55, -.25, 1.0); por(cebola(), .98, -.78, .2, .2, -.25, .98);
   const r = new Group(), casca = new Mesh(new CylinderGeometry(.36, .3, .16, 28), mat({ color: 0x6fbb35, roughness: .35 })), polpa = new Mesh(new CylinderGeometry(.31, .31, .02, 28), mat({ color: 0xe4f3a2, roughness: .2 })); polpa.position.y = .085; r.add(casca, polpa);
   for (let i = 0; i < 8; i++) { const s = new Mesh(new BoxGeometry(.28, .012, .02), mat({ color: 0xfbffe6 })); s.rotation.y = i * Math.PI / 4; s.position.set(Math.cos(i * Math.PI / 4) * .15, .1, -Math.sin(i * Math.PI / 4) * .15); r.add(s); }
-  r.position.set(-1.05, -.62, .5); r.rotation.set(1.0, 0, .35); g.add(r); return g;
+  r.position.set(.1, -.18, .35); r.rotation.set(1.1, 0, .3); r.scale.setScalar(.8); g.add(r); return g;
 }
 
 const BRASA = [];
@@ -397,7 +409,7 @@ export function criar(canvas, op = {}) {
     girar(d) { giro += d; vel = lim(d * 40, -7, 7); if (parado) quadro(0); },
     ligar() { if (parado || id) return; vivo = true; t0 = performance.now(); id = requestAnimationFrame(laco); },
     desligar() { vivo = false; cancelAnimationFrame(id); id = 0; },
-    foto(s, t = 3) { prog = alvo = s; tempo = t; quadro(0); },
+    foto(s, t = 3) { entrada = 1; prog = alvo = s; tempo = t; quadro(0); },
     // Letras de vidro de cada tela, e o retângulo da página onde elas ficam.
     letras(textos, fonte, ret) { retLetra = ret; textos.forEach((t, i) => { const tex = letras(t, fonte, ret.h / ret.w), q = letra[i] || (letra[i] = caixa(LETRA, cena, -10, { tL: { value: null }, tF: { value: rtMar.texture }, uNo: { value: 0 } })); q.u.tL.value = tex; q.razao = tex.userData; }); },
     lugarLetras(ret) { retLetra = ret; }, mostrarLetras(v) { comLetra = v ? 1 : 0; },
