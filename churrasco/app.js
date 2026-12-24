@@ -40,7 +40,7 @@
   const solto = e => ({ x: e.offsetLeft, y: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight });
   const retGiga = () => solto(gigas[0]);
   // A comida cobre a parte de baixo das letras e entra um pouco atrás do cartão de vidro.
-  const areas = () => slots.map((s, i) => { const g = solto(s.querySelector('.giga')), c = solto(s.querySelector('.aviso')), y = g.y + g.h * .52, w = Math.min(innerWidth, 620); return { x: (innerWidth - w) / 2, y, w, h: c.y + c.h * .3 - y }; });
+  const areas = () => slots.map((s, i) => { const g = solto(s.querySelector('.giga')), c = solto(s.querySelector('.aviso')), mesa = i === 0 || i === ULT, y = g.y + g.h * (mesa ? 1.03 : .55), w = Math.min(innerWidth, 620); return { x: (innerWidth - w) / 2, y, w, h: c.y + (mesa ? -2 : c.h * .3) - y }; });
   const areaPedido = () => { const p = caixa($('palco')), a = { x: (innerWidth - Math.min(innerWidth, 560)) / 2, y: p.y, w: Math.min(innerWidth, 560), h: Math.max(1, p.h + 14) }; return telas.map(() => a); };
   const ESCURO = [.03, .07, .12, .46], FOLHA = [.02, .05, .12, .6];
   const vidros = () => {
@@ -63,13 +63,13 @@
     if (!fotos[k] && (k === 0 || semCena)) { const im = new Image(); im.alt = ''; im.src = `img/p${k}.webp`; $('fotos').append(im); fotos[k] = im; posFotos(aberto ? areaPedido() : areas()); }
     Object.keys(fotos).forEach(q => fotos[q].classList.toggle('on', +q === k));
   };
-  const posFotos = a => Object.keys(fotos).forEach(q => { const r = { ...a[q] }, s = fotos[q].style, d = aberto ? 0 : retGiga().h * .34; r.y += d; r.h -= d; s.left = r.x + 'px'; s.top = r.y + 'px'; s.width = r.w + 'px'; s.height = r.h + 'px'; });
+  const posFotos = a => Object.keys(fotos).forEach(q => { const r = { ...a[q] }, s = fotos[q].style, d = aberto || +q === 0 ? 0 : retGiga().h * .4; r.y += d; r.h -= d; s.left = r.x + 'px'; s.top = r.y + 'px'; s.width = r.w + 'px'; s.height = r.h + 'px'; });
 
   const ligar3D = () => {
     let ok = false; try { ok = !!document.createElement('canvas').getContext('webgl2'); } catch (e) {}
     const eco = navigator.connection && navigator.connection.saveData;
     if (!ok || eco) { semCena = true; foto(Math.max(0, atual)); return; }
-    const s = document.createElement('script'); s.src = 'cena.min.js';
+    const s = document.createElement('script'); s.src = 'cena.min.js?v=2';
     const falha = () => { cena = null; semCena = true; document.body.classList.remove('com3d'); $('fotos').hidden = false; foto(Math.max(0, atual)); };
     s.onerror = falha;
     s.onload = async () => {
@@ -91,32 +91,35 @@
   ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => px = null));
 
   // ---------- pedido: uma pergunta por tela ----------
-  const P = Object.assign({ q: 1, nome: '', rua: '', hora: '' }, guardar.ler('churrasco-pedido'));
+  const P = Object.assign({ q: 1, nome: '', rua: '', compl: '', bairro: '', hora: '' }, guardar.ler('churrasco-pedido'));
   P.q = Math.min(K.maximo, Math.max(1, P.q | 0));
-  const PASSOS = ['q', 'nome', 'rua', 'hora', 'fim', 'foi']; let passo = 0;
+  const PASSOS = ['q', 'nome', 'rua', 'bairro', 'hora', 'fim', 'foi'], FIM = PASSOS.indexOf('fim'); let passo = 0;
   const kits = () => P.q === 1 ? '1 kit' : P.q + ' kits', gente = () => P.q * K.pessoas + ' pessoas';
+  const endereco = () => P.rua + (P.compl ? ', ' + P.compl : '');
   const mensagem = () => [
     'Oi! Quero o *Churrasco da Virada* 🔥', '',
-    `*Pedido:* ${kits()} (${gente()})`, `*Nome:* ${P.nome}`, `*Endereço:* ${P.rua}`, `*Melhor horário em 31/12:* ${P.hora}`,
+    `*Pedido:* ${kits()} (${gente()})`, `*Nome:* ${P.nome}`, `*Endereço:* ${endereco()}`, `*Bairro:* ${P.bairro}`, `*Melhor horário em 31/12:* ${P.hora}`,
     `*Total:* ${tem ? reais(K.preco * P.q) : 'a confirmar'}`, ...(origem ? ['', 'Vi na folha com QR code.'] : []),
   ].join('\n');
   const link = () => `https://wa.me/${K.whatsapp}?text=${encodeURIComponent(mensagem())}`;
-  const campo = (id, rot, ac, dica) => `<label for="c-${id}">${rot}</label><input type="text" id="c-${id}" name="${id}" autocomplete="${ac}" autocapitalize="words" enterkeyhint="next" maxlength="90" placeholder="${dica}"><p class="erro" id="erro" role="alert"></p><button class="vai">Continuar</button>`;
+  const entrada = (id, rot, ac, dica) => `<label for="c-${id}">${rot}</label><input type="text" id="c-${id}" name="${id}" autocomplete="${ac}" autocapitalize="words" enterkeyhint="next" maxlength="90" placeholder="${dica}">`;
+  const campo = (id, rot, ac, dica, mais = '') => entrada(id, rot, ac, dica) + mais + `<p class="erro" id="erro" role="alert"></p><button class="vai">Continuar</button>`;
   const T = {
     q: () => `<h2 id="pergunta" tabindex="-1">Quantos kits?</h2><div class="conta"><button type="button" data-m="-1" aria-label="Menos um kit">−</button><output aria-live="polite" id="nq"></output><button type="button" data-m="1" aria-label="Mais um kit">+</button></div><button class="vai">Continuar</button>`,
     nome: () => `<h2 id="pergunta" tabindex="-1">Qual é o seu nome?</h2>` + campo('nome', 'Nome', 'name', 'Como te chamam'),
-    rua: () => `<h2 id="pergunta" tabindex="-1">Onde você mora?</h2>` + campo('rua', 'Rua, número e complemento', 'street-address', 'Rua, número, casa'),
+    rua: () => `<h2 id="pergunta" tabindex="-1">Onde você mora?</h2>` + campo('rua', 'Rua e número', 'address-line1', 'Rua e número da casa', entrada('compl', 'Complemento, se tiver', 'address-line2', 'Apartamento, bloco, casa dos fundos')),
+    bairro: () => `<h2 id="pergunta" tabindex="-1">Qual é o bairro?</h2>` + campo('bairro', 'Bairro', 'address-level3', 'Nome do bairro'),
     hora: () => `<h2 id="pergunta" tabindex="-1">Melhor horário no dia 31?</h2><div class="op">${['De manhã', 'No começo da tarde', 'Qualquer horário'].map(h => `<button type="button" data-h="${h}" aria-pressed="${P.hora === h}">${h}</button>`).join('')}</div>`,
-    fim: () => `<h2 id="pergunta" tabindex="-1">Confere o pedido</h2><dl>${[['Kit', `${kits()}, ${gente()}`], ['Nome', P.nome], ['Endereço', P.rua], ['Horário', P.hora], ['Total', '']].map(([a]) => `<div><dt>${a}</dt><dd></dd></div>`).join('')}</dl><p>O pedido só vale depois que eu confirmar com você no WhatsApp.</p><a class="vai zap" id="zap" target="_blank" rel="noopener">Enviar no WhatsApp</a>`,
+    fim: () => `<h2 id="pergunta" tabindex="-1">Confere o pedido</h2><dl>${[['Kit', `${kits()}, ${gente()}`], ['Nome', P.nome], ['Endereço', ''], ['Bairro', ''], ['Horário', P.hora], ['Total', '']].map(([a]) => `<div><dt>${a}</dt><dd></dd></div>`).join('')}</dl><p>O pedido só vale depois que eu confirmar com você no WhatsApp.</p><a class="vai zap" id="zap" target="_blank" rel="noopener">Enviar no WhatsApp</a>`,
     foi: () => `<h2 id="pergunta" tabindex="-1">Falta tocar em enviar</h2><p>Seu pedido está escrito no WhatsApp. Toque em enviar lá para ele chegar.</p><a class="vai zap" id="zap" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a><button type="button" class="leve" id="copiar">Copiar o pedido</button>`,
   };
   const conta = () => { $('nq').innerHTML = `<b>${P.q}</b>serve ${gente()}${tem ? `<br>${reais(K.preco * P.q)}` : ''}`; document.querySelectorAll('[data-m]').forEach(b => b.disabled = +b.dataset.m < 0 ? P.q <= 1 : P.q >= K.maximo); };
   const desenhar = foco => {
     const n = PASSOS[passo], f = $('folha'); f.innerHTML = T[n](); f.style.animation = 'none'; void f.offsetWidth; f.style.animation = ''; f.scrollTop = 0;
-    $('trilho').innerHTML = PASSOS.slice(0, 5).map((_, i) => `<i class="${i <= passo ? 'f' : ''}"></i>`).join('');
+    $('trilho').innerHTML = PASSOS.slice(0, FIM + 1).map((_, i) => `<i class="${i <= passo ? 'f' : ''}"></i>`).join('');
     if (n === 'q') conta();
-    const c = $('c-' + n); if (c) c.value = P[n];
-    if (n === 'fim') { const d = f.querySelectorAll('dd'); [`${kits()}, ${gente()}`, P.nome, P.rua, P.hora, tem ? reais(K.preco * P.q) : 'Preço sai em breve'].forEach((t, i) => d[i].textContent = t); }
+    const c = $('c-' + n); if (c) c.value = P[n]; if ($('c-compl')) $('c-compl').value = P.compl;
+    if (n === 'fim') { const d = f.querySelectorAll('dd'); [`${kits()}, ${gente()}`, P.nome, endereco(), P.bairro, P.hora, tem ? reais(K.preco * P.q) : 'Preço sai em breve'].forEach((t, i) => d[i].textContent = t); }
     if ($('zap')) $('zap').href = link();
     ajustar(); if (cena) { cena.ir(ULT); cena.forca(1); }
     if (foco) (c || $('pergunta')).focus({ preventScroll: true });
@@ -131,14 +134,14 @@
   addEventListener('popstate', e => { const s = e.state; if (s && 'passo' in s) { if (!aberto) abrir(); passo = s.passo; desenhar(true); } else if (aberto) fechar(); });
   $('folha').addEventListener('submit', e => {
     e.preventDefault(); const n = PASSOS[passo], c = $('c-' + n);
-    if (c) { const t = c.value.trim().replace(/\s+/g, ' '); if (t.length < 2 || (n === 'rua' && !/\d|s\/?n/i.test(t))) { $('erro').textContent = n === 'rua' ? 'Escreva a rua e o número da casa.' : 'Escreva o seu nome.'; c.setAttribute('aria-invalid', 'true'); c.focus(); return; } P[n] = t; guardar.por('churrasco-pedido', P); }
-    if (passo < 4) irPara(passo + 1);
+    if (c) { const t = c.value.trim().replace(/\s+/g, ' '); if (t.length < 2 || (n === 'rua' && !/\d|s\/?n/i.test(t))) { $('erro').textContent = { rua: 'Escreva a rua e o número da casa.', bairro: 'Escreva o bairro.', nome: 'Escreva o seu nome.' }[n]; c.setAttribute('aria-invalid', 'true'); c.focus(); return; } P[n] = t; if (n === 'rua') P.compl = $('c-compl').value.trim().replace(/\s+/g, ' '); guardar.por('churrasco-pedido', P); }
+    if (passo < FIM) irPara(passo + 1);
   });
   $('folha').addEventListener('click', e => {
     const b = e.target.closest('button,a'); if (!b) return;
     if (b.dataset.m) { P.q = Math.min(K.maximo, Math.max(1, P.q + +b.dataset.m)); guardar.por('churrasco-pedido', P); conta(); if (cena) cena.girar(.12 * b.dataset.m); }
     else if (b.dataset.h) { P.hora = b.dataset.h; guardar.por('churrasco-pedido', P); irPara(passo + 1); }
-    else if (b.id === 'zap' && PASSOS[passo] === 'fim') setTimeout(() => irPara(5), 700);
+    else if (b.id === 'zap' && PASSOS[passo] === 'fim') setTimeout(() => irPara(FIM + 1), 700);
     else if (b.id === 'copiar') { const ok = () => b.textContent = 'Pedido copiado'; const velho = () => { const t = document.createElement('textarea'); t.value = mensagem(); t.style.position = 'fixed'; t.style.opacity = 0; document.body.append(t); t.select(); t.setSelectionRange(0, 9999); let r = false; try { r = document.execCommand('copy'); } catch (x) {} t.remove(); b.textContent = r ? 'Pedido copiado' : 'Não consegui copiar'; }; navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(mensagem()).then(ok, velho) : velho(); }
   });
   // Teclado do iPhone cobre a parte de baixo: o pedido encolhe para o campo ficar à vista.

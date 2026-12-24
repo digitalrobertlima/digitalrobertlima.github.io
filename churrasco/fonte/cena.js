@@ -5,7 +5,7 @@ import {
   BufferGeometry, BufferAttribute, IcosahedronGeometry, BoxGeometry, SphereGeometry, CylinderGeometry, LatheGeometry,
   TorusGeometry, PlaneGeometry, Vector2, Vector3, Vector4, Color, Object3D, CanvasTexture, DataTexture, DirectionalLight, HemisphereLight,
   PMREMGenerator, NeutralToneMapping, SRGBColorSpace, CatmullRomCurve3, TubeGeometry, Points, PointsMaterial, DoubleSide, AdditiveBlending,
-  WebGLRenderTarget, LinearFilter, LinearMipmapLinearFilter, RedFormat, ShaderMaterial, CustomBlending, OrthographicCamera,
+  WebGLRenderTarget, LinearFilter, LinearMipmapLinearFilter, RedFormat, RepeatWrapping, ShaderMaterial, CustomBlending, OrthographicCamera,
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
@@ -233,27 +233,31 @@ const DIA = [
 
 const VERT = 'varying vec2 vU;void main(){vU=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}';
 const MAR = `
-precision highp float;varying vec2 vU;uniform vec2 uR;uniform float uT,uLuz,uSol,uHz;uniform vec3 cA,cB,cM,cH,cS;
+precision highp float;varying vec2 vU;uniform vec2 uR;uniform float uT,uLuz,uSol,uHz;uniform vec3 cA,cB,cM,cH,cS;uniform sampler2D tN;
+const mat2 G=mat2(.8,.6,-.6,.8);
 float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture2D(tN,(i+f+.5)/256.).r;}
 float g(float x,float c,float w,float a){float d=(x-c)/w;return a*exp(-d*d);}
 // Pão de Açúcar à direita, morros à esquerda.
 float morro(float x){float p=(x-.205)/.08;float pa=.155*pow(max(0.,1.-pow(abs(p),2.6)),.62);return max(max(pa,g(x,.12,.09,.075)),max(g(x,-.42,.2,.15),g(x,-.16,.15,.07)))+.008*n(vec2(x*40.,1.));}
 float longe(float x){return .03+g(x,.02,.16,.075)+g(x,.52,.13,.09)+g(x,-.3,.3,.05)+.006*n(vec2(x*24.,7.));}
 vec3 ceu(vec2 p){float y=clamp((p.y-uHz)/(1.-uHz),0.,1.);vec3 c=mix(cB,cA,pow(y,.62));
- vec2 q=vec2(p.x*(uR.x/uR.y)*2.2+uT*.012,p.y*5.2);float f=n(q)*.55+n(q*2.3+4.)*.3+n(q*5.1)*.15;f=smoothstep(.5,.82,f)*smoothstep(0.,.25,y);
+ vec2 q=vec2(p.x*(uR.x/uR.y)*2.2+uT*.012,p.y*5.2);q=mat2(.96,.28,-.28,.96)*q;q+=.5*vec2(n(q*1.3+9.),n(q*1.3+31.));vec2 q2=G*q*2.1+4.,q3=G*q2*2.1+7.,q4=G*q3*2.2+2.;float f=n(q)*.46+n(q2)*.28+n(q3)*.16+n(q4)*.1;f=smoothstep(.48,.8,f)*smoothstep(0.,.25,y);
  c=mix(c,mix(cB,cS,.65),f*.42*(1.-uLuz*.55));
  float x=(p.x-.5)*uR.x/uR.y;vec2 s=vec2(x+.13,p.y-uHz-uSol);float d=length(s);c+=cS*(exp(-d*9.)*.42+smoothstep(.034,.03,d)*.7)*step(-.05,uSol);return c;}
 void main(){vec2 p=vU;float a=uR.x/uR.y,x=(p.x-.5)*min(a,1.1)/ .56*.56;vec3 c;
  if(p.y>uHz){c=ceu(p);float y=p.y-uHz;float l=longe(x);c=mix(c,mix(cH,cB,.55),smoothstep(l+.003,l-.003,y));float m=morro(x);c=mix(c,mix(cH,cB,.12+.25*smoothstep(.12,0.,y)),smoothstep(m+.002,m-.002,y));
   float k=x*74.,b=floor(k),t=.012+.03*h(vec2(b,3.))*step(.18,h(vec2(b,9.)));if(y<t){vec3 pr=mix(mix(cB,cH,.35+.3*h(vec2(b,1.))),cH,uLuz*.8);vec2 w=vec2(fract(k)*4.,y*300.);float ja=step(.4,h(floor(vec2(b*4.+w.x,w.y))))*step(.25,fract(w.x))*step(.3,fract(w.y));c=pr+vec3(1.,.74,.36)*ja*uLuz*.7;c=mix(c,cB*.8,(1.-uLuz)*ja*.2);}
- }else{float y=uHz-p.y,z=.055/(y+.012);vec2 q=vec2(x*z*26.,z*30.);float o=n(q*vec2(.5,1.)+vec2(uT*.35,uT*.8))*.6+n(q*vec2(1.1,2.3)-vec2(uT*.5,uT*.6))*.4;
+ }else{float y=uHz-p.y,z=.06/(y+.012);vec2 q=vec2(x*(z*24.+5.),-log(y+.012)*13.);q.x+=.35*sin(q.y*1.7+uT*.5);float o=n(mat2(.97,.24,-.24,.97)*q*vec2(.8,1.)+vec2(uT*.3,uT*.55))*.5+n(mat2(.95,-.31,.31,.95)*q*vec2(1.5,1.9)+vec2(-uT*.35,uT*.7))*.32+n(G*q*3.1+uT*.6)*.18;
   float pro=smoothstep(0.,.5,y);vec3 rf=mix(cB,cA,.35+.3*pro);c=mix(rf,cM,.52+.4*pro);c*=.82+.4*o*(1.-.35*pro);c*=1.-.38*pro;
   float bri=smoothstep(.66,.86,o);c+=cS*bri*.2*(1.-pro*.5);
   float col=exp(-pow((x+.13)/(.045+y*.35),2.));c+=cS*col*smoothstep(.42,.75,o)*.85*step(-.05,uSol)*(1.-pro*.45);
   c+=vec3(1.,.66,.3)*uLuz*.55*smoothstep(.4,.85,n(vec2(x*46.,5.)))*exp(-y*13.)*smoothstep(.3,.8,o);
   c=mix(c,cB,.5*smoothstep(.012,0.,y));}
  gl_FragColor=vec4(c+(h(p*uR+uT)-.5)*.012,1.);}`;
+
+// Ruído numa imagem pequena: igual em qualquer celular e mais leve que calcular.
+function grao() { semente = 4321; const d = new Uint8Array(65536); for (let i = 0; i < d.length; i++) d[i] = rnd(0, 255.99); const t = new DataTexture(d, 256, 256, RedFormat); t.wrapS = t.wrapT = RepeatWrapping; t.minFilter = t.magFilter = LinearFilter; t.needsUpdate = true; return t; }
 
 // ---------- vidro ----------
 // Letras gigantes de vidro, atrás da comida. O contorno vira um campo de distância e a borda dobra a paisagem.
@@ -314,9 +318,10 @@ function fogos() {
 }
 
 // ---------- palco ----------
-// Lugar de cada peça [x, y, escala, giro] na abertura e no pedido. x e y vão de -1 a 1 na área livre.
+// Mesa posta da abertura e do pedido: o espeto no meio, três peças em cima e três embaixo, cada uma na sua casa.
+// [coluna, linha, tamanho, giro, inclinação]
 const FAZ = [carne, linguica, frango, pao, acomp, carvao, mesa];
-const ABERTURA = [[0, .1, .66, 0], [-.68, .72, .42, .5], [.72, .62, .43, -.3], [-.7, -.5, .44, .25], [.7, -.52, .43, -.2], [0, -.86, .34, 0], [.06, .92, .34, .2]];
+const ABERTURA = [[.02, 0, 1, -.12, -.42], [-1, 1, .98, .1, -.1], [1, 1, .9, 0, 0], [-1, -1, .98, .1, -.1], [0, -1, .94, 0, 0], [1, -1, .92, 0, 0], [0, 1, 1, .1, 0]];
 
 export function criar(canvas, op = {}) {
   const r = new WebGLRenderer({ canvas, alpha: !!op.foto, antialias: false, powerPreference: 'default', preserveDrawingBuffer: !!op.foto });
@@ -330,7 +335,7 @@ export function criar(canvas, op = {}) {
   const quad = (m, onde, ordem) => { const q = new Mesh(plano, m); q.frustumCulled = false; q.renderOrder = ordem; onde.add(q); return q; };
   const alvoRT = o => { const t = new WebGLRenderTarget(4, 4, { generateMipmaps: true, minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter, depthBuffer: false, ...o }); t.texture.colorSpace = SRGBColorSpace; t.texture.internalFormat = 'RGBA8'; t.isXRRenderTarget = true; return t; }; // assim o three já grava a cor final na textura
   const rtMar = alvoRT(), rtTudo = alvoRT({ depthBuffer: true, samples: 4 });
-  const U = { uR: { value: new Vector2() }, uT: { value: 0 }, uLuz: { value: 0 }, uSol: { value: 0 }, uHz: { value: .5 }, cA: { value: new Vector3() }, cB: { value: new Vector3() }, cM: { value: new Vector3() }, cH: { value: new Vector3() }, cS: { value: new Vector3() } };
+  const U = { uR: { value: new Vector2() }, uT: { value: 0 }, uLuz: { value: 0 }, uSol: { value: 0 }, uHz: { value: .5 }, tN: { value: grao() }, cA: { value: new Vector3() }, cB: { value: new Vector3() }, cM: { value: new Vector3() }, cH: { value: new Vector3() }, cS: { value: new Vector3() } };
   quad(new ShaderMaterial({ uniforms: U, vertexShader: VERT, fragmentShader: MAR, depthTest: false, depthWrite: false }), cMar, 0);
   const copia = t => new ShaderMaterial({ uniforms: { t: { value: t } }, vertexShader: VERT, fragmentShader: 'varying vec2 vU;uniform sampler2D t;void main(){gl_FragColor=vec4(texture2D(t,vU).rgb,1.);}', depthTest: false, depthWrite: false });
   const fundo = quad(copia(rtMar.texture), cena, -20); quad(copia(rtTudo.texture), cFim, 0);
@@ -351,12 +356,11 @@ export function criar(canvas, op = {}) {
   const lugar = (i, s, o) => {
     const a = areas[s] || areas[0], H = altura(), u = H / A, cx = (a.x + a.w / 2 - L / 2) * u, cy = (A / 2 - a.y - a.h / 2) * u, w = a.w * u, h = a.h * u;
     if (s === 0 || s === areas.length - 1) {
-      const [x, y, e, g] = ABERTURA[i], b = Math.min(w / 2.55, h / 3.2);
-      const larg = Math.min(w / 2, b * 2.1), alt = Math.min(h / 2, b * 1.9);
-      o.x = cx + x * larg * .74; o.y = cy + y * alt * .74; o.e = e * b * .98; o.g = g; o.z = i === 0 ? .8 : 0;
+      const [x, y, e, g, t] = ABERTURA[i], W = Math.min(w, h * 1.3), H2 = Math.min(h, w * 1.12), casa = Math.min(W / 3, H2 * .31);
+      o.x = cx + x * W * .325; o.y = cy + y * H2 * .345; o.e = e * (i ? casa / 3.05 : Math.min(W / 4.35, casa / 1.5)); o.g = g; o.z = 0; o.t = t; o.c = 1;
     } else {
       const d = i - (s - 1), b = Math.min(w / 3.9, h / 3.35);
-      o.x = cx + (d === 0 ? 0 : (d % 2 ? 1 : -1) * (altura() * cam.aspect * .5 + 3)); o.y = cy + (d === 0 ? 0 : -Math.sign(d) * 1.4); o.e = b * (d === 0 ? 1 : .5); o.g = d === 0 ? 0 : d * 1.2; o.z = 0;
+      o.x = cx + (d === 0 ? 0 : (d % 2 ? 1 : -1) * (altura() * cam.aspect * .5 + 3)); o.y = cy + (d === 0 ? 0 : -Math.sign(d) * 1.4); o.e = b * (d === 0 ? 1 : .5); o.g = d === 0 ? 0 : d * 1.2; o.z = 0; o.t = 0; o.c = 0;
     }
     return o;
   };
@@ -370,9 +374,9 @@ export function criar(canvas, op = {}) {
     const luz = mix(A0[7], A1[7], f); sol.intensity = 2.5 * luz; cena.environmentIntensity = .62 * luz;
     for (let i = 0; i < pecas.length; i++) {
       const p = pecas[i]; if (!p) continue; lugar(i, s0, a); lugar(i, s1, b);
-      const e0 = 1 - Math.pow(1 - lim(entrada * 1.5 - i * .07), 3), x = mix(a.x, b.x, f), y = mix(a.y, b.y, f) - (1 - e0) * 2.2, e = Math.max(.001, mix(a.e, b.e, f) * e0), z = mix(a.z, b.z, f);
-      p.g.position.set(x, y + Math.sin(tempo * 1.25 + i * 1.7) * .09 * bal * e, z); p.g.scale.setScalar(e);
-      p.g.rotation.set(Math.sin(tempo * .8 + i) * .07 * bal, mix(a.g, b.g, f) + giro + Math.sin(tempo * .55 + i * 2) * .32 * bal + (f > 0 && f < 1 ? Math.sin(f * Math.PI) * .9 : 0), Math.sin(tempo * .6 + i * 3) * .05 * bal);
+      const e0 = 1 - Math.pow(1 - lim(entrada * 1.5 - i * .07), 3), x = mix(a.x, b.x, f), y = mix(a.y, b.y, f) - (1 - e0) * 2.2, e = Math.max(.001, mix(a.e, b.e, f) * e0), z = mix(a.z, b.z, f), calma = 1 - .6 * mix(a.c, b.c, f); // na mesa posta as peças balançam menos, para não se encostar
+      p.g.position.set(x, y + Math.sin(tempo * 1.25 + i * 1.7) * .09 * bal * e * calma, z); p.g.scale.setScalar(e);
+      p.g.rotation.set(Math.sin(tempo * .8 + i) * .07 * bal, mix(a.g, b.g, f) + giro + Math.sin(tempo * .55 + i * 2) * .32 * bal * calma + (f > 0 && f < 1 ? Math.sin(f * Math.PI) * .9 : 0), Math.sin(tempo * .6 + i * 3) * .05 * bal * calma + mix(a.t, b.t, f));
       p.g.visible = Math.abs(x) < altura() * cam.aspect / 2 + 2.4 * e && e > .01;
       if (i === 5) { for (const [u, k] of BRASA) u.value = .95 + Math.sin(tempo * 2.1 + k * 1.3) * .32 * bal; const fa = p.g.getObjectByName('fagulhas'), q2 = fa.geometry.attributes.position; if (p.g.visible && bal) { for (let j = 0; j < q2.count; j++) { let yy = q2.getY(j) + dt * (.35 + (j % 5) * .12); if (yy > 2.6) yy = -1.4; q2.setY(j, yy); q2.setX(j, q2.getX(j) + Math.sin(tempo * 2 + j) * dt * .09); } q2.needsUpdate = true; } }
     }
