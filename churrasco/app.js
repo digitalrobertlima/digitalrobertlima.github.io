@@ -11,12 +11,12 @@
 
   const $$ = q => [...document.querySelectorAll(q)], por = (q, t) => { const e = document.querySelector(q); if (e) e.textContent = t; };
   $$('[data-pessoas]').forEach(e => e.textContent = K.pessoas);
-  por('[data-sobre]', !K.aberto ? 'Kits esgotados' : tem ? 'O kit completo' : 'O preço sai em breve');
+  por('[data-sobre]', !K.aberto ? (K.aviso || 'Kits esgotados') : tem ? 'O kit completo' : 'O preço sai em breve');
   por('[data-cada]', tem ? `Dá ${reais(K.preco / K.pessoas)} por pessoa` : `Serve ${K.pessoas} pessoas`);
   const TX = K.entrega || [], LIMITE = TX.length ? TX[TX.length - 1][0] : 0, faixa = TX.length ? `${reais(TX[0][1])} a ${reais(TX[TX.length - 1][1])}` : '';
   por('[data-taxas]', faixa ? `Entrega de ${faixa}.` : '');
   por('[data-barra]', !K.aberto ? '' : tem ? reais(K.preco) : `${K.pessoas} pessoas`);
-  if (!K.aberto) { $('pedir').disabled = true; $('pedir').firstChild.textContent = 'Kits esgotados'; }
+  if (!K.aberto) { $('pedir').disabled = true; $('pedir').firstChild.textContent = K.aviso || 'Kits esgotados'; }
   const slots = $$('.slot'), gigas = $$('.giga');
   gigas[ULT].firstChild.textContent = tem ? reais(K.preco) : '31/12';
 
@@ -179,7 +179,7 @@
   const fechar = () => { fecharMapa(); aberto = false; $('frente').hidden = false; if (cena) cena.mostrarLetras(true); $('pedido').hidden = true; document.body.style.overflow = ''; scrollTo(0, guarda); raiz.style.scrollSnapType = ''; atual = -1; ajustar(); pintar(); $('pedir').focus({ preventScroll: true }); };
   $('pedir').onclick = () => { abrir(); irPara(0); };
   $('volta').onclick = () => { if (history.state && 'passo' in history.state) history.back(); else if (passo) { passo--; desenhar(true); } else fechar(); };
-  addEventListener('popstate', e => { const s = e.state; if (s && 'passo' in s) { if (!aberto) abrir(); passo = s.passo; desenhar(true); } else if (aberto) fechar(); });
+  addEventListener('popstate', e => { const s = e.state; if (K.aberto && s && 'passo' in s) { if (!aberto) abrir(); passo = s.passo; desenhar(true); } else if (aberto) fechar(); });
   $('folha').addEventListener('submit', e => {
     e.preventDefault(); const n = PASSOS[passo], c = $('c-' + n);
     if (n === 'mapa') { if (!mapa || $('okmapa').disabled) return; const q = mapa.getCenter().wrap(); P.ponto = [+q.lat.toFixed(6), +q.lng.toFixed(6)]; guardar.por('churrasco-pedido', P); }

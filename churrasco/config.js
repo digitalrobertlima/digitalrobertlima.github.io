@@ -9,5 +9,6 @@ window.KIT = {
   origem: null,                // ponto de partida da entrega: [latitude, longitude]. Com null, a taxa vai "a confirmar". O arquivo é público: use um ponto conhecido da rua, nunca a sua casa.
   entrega: [[1, 15], [3, 20], [5, 25]], // [até quantos km, valor em reais]. Depois do último, não entrega.
   voltas: 1.3,                 // o caminho a pé é maior que a linha reta no mapa: multiplica a distância por isto
-  aberto: true                 // false = para de receber pedidos e mostra "Kits esgotados"
+  aberto: false,               // false = para de receber pedidos e mostra o aviso abaixo
+  aviso: 'Pedidos fechados'     // use 'Kits esgotados' quando acabarem
 };
