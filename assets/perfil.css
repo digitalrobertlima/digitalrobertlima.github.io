@@ -15,7 +15,7 @@ nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
 nav a{padding:11px 0;font-weight:600}
 nav .botao{padding:13px 24px;background:var(--claro);color:#3d0a13;text-decoration:none}
 nav .botao:hover{background:var(--rosa)}
-.capa,.contato,.historia,.tudo{padding-inline:max(24px,calc((100vw - 1240px)/2))}
+.capa,.contato,.trabalhos,.historia,.tudo{padding-inline:max(24px,calc((100vw - 1240px)/2))}
 
 .capa,.contato{position:relative;display:flex;align-items:center;min-height:min(100svh,900px)}
 .capa img,.contato img{position:absolute;top:0;height:100%;width:min(62vw,900px);object-fit:cover}
@@ -24,6 +24,14 @@ nav .botao:hover{background:var(--rosa)}
 .capa .texto{width:min(52%,680px)}
 .texto p{font-size:20px;max-width:30em;margin:26px 0 24px}
 .capa .texto p{max-width:22em}
+
+.trabalhos{padding-block:clamp(56px,7vw,104px)}
+.caso{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px clamp(28px,4.5vw,68px);align-items:center;margin-top:clamp(48px,6vw,88px)}
+.caso h3{margin:0 0 20px;padding:0;border:0;font:400 clamp(32px,3.2vw,44px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em;color:var(--claro)}
+.caso dl{margin:0 0 14px}
+.caso dt{font-weight:600;color:var(--rosa)}
+.caso dd{margin:2px 0 14px;max-width:34em}
+.mais{margin:clamp(48px,6vw,80px) 0 0;font-size:20px;font-weight:600}
 
 .defs{position:absolute}
 .historia{--linha:#d98a8c;position:relative;overflow:clip;padding-bottom:clamp(64px,8vw,120px);background:repeating-linear-gradient(45deg,#ffffff0b 0 1px,#0000 1px 4px),repeating-linear-gradient(-45deg,#00000024 0 1px,#0000 1px 4px),var(--vinho)}
@@ -89,6 +97,7 @@ li a:hover{text-decoration-color:var(--rosa);text-decoration-thickness:1px}
   h1{font-size:clamp(50px,16vw,76px)}
 }
 @media(max-width:760px){
+  .caso{grid-template-columns:minmax(0,1fr)}
   .capitulo,.historia .largo{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:0 52px}
   .historia .capitulo>*{grid-row:auto;grid-column:1}
   .abotoa{order:-1;justify-self:center}
