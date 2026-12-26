@@ -1,0 +1,12 @@
+# Conector de IA do portfólio, na DigitalOcean Functions. Não usa chave nem segredo.
+packages:
+  - name: portfolio
+    functions:
+      - name: mcp
+        runtime: nodejs:22
+        main: main
+        web: raw
+        limits:
+          timeout: 10000
+          memory: 256
+          logs: 1

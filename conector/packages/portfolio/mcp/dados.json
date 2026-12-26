@@ -1,0 +1,261 @@
+{
+ "portfolio": "https://digitalrobertlima.github.io/",
+ "sobre": {
+  "nome": "Robert Macedo Lima",
+  "apresentacao": "Este é o meu portfólio. Crio sites e apps para o comércio, com apoio de inteligência artificial, e estudo design de ambientes.",
+  "historia": [
+   "Comecei em 2015, como jovem aprendiz na Riachuelo, repondo mercadoria. Depois atendi no balcão, vendi móveis de alto padrão e supervisionei uma loja inteira: equipe, escala, estoque e caixa.",
+   "De manhã, estudo Design de Ambientes na UEMG. É dali que saem os meus projetos de ambientes e a RDESK Design, onde desenho em 3D, gravo a laser e crio impressos.",
+   "Em 2022 escrevi meus primeiros códigos, em Node. Hoje crio com apoio de inteligência artificial e levo a ideia do problema até o ar.",
+   "Como conheço o balcão, comecei por ele. Para o banho e tosa da minha família, fiz o site da Focinhos Amados, em uso até hoje. Depois vieram o Pedido na Fila, o RDESK Pix e o Balcão Pronto, que ainda está em teste.",
+   "O Pedido na Fila nasceu do meu aperto no balcão, com a fila esperando e eu completamente maluco. Usei demais com clientes de verdade, e isso me aliviava muito.",
+   "No balcão, aprendi que um sistema bom é o que ajuda na hora do aperto. Agora estou começando outro, do zero, para bar: o Puxa Mesa. O código é aberto, e quem quiser pode construir junto.",
+   "Também quis entender o dinheiro por dentro. Daí nasceram o BRLS, um real digital ainda em fase inicial, e o canal Guru Investidor, no YouTube.",
+   "E fui além do português: o Store Finder encontra lojas virtuais ativas em vários países."
+  ]
+ },
+ "contato": {
+  "recado": "Para trabalho remoto, um site, um app ou uma parceria, me chame. Eu mesmo respondo.",
+  "whatsapp": "https://wa.me/5531982313684",
+  "instagram": "https://www.instagram.com/robertlimadesign/"
+ },
+ "areas": [
+  {
+   "nome": "Para o comércio",
+   "descricao": "Para loja pequena vender e atender melhor, sem mensalidade cara."
+  },
+  {
+   "nome": "Organização e segurança",
+   "descricao": "Para pôr a vida em ordem e guardar o que é importante só com você."
+  },
+  {
+   "nome": "Dinheiro digital",
+   "descricao": "Para entender, guardar e movimentar dinheiro sem depender de um banco."
+  },
+  {
+   "nome": "Música, vídeo, livros e jogos",
+   "descricao": "Para criar, ler e se divertir."
+  },
+  {
+   "nome": "Ambientes e design",
+   "descricao": "Para quem quer planejar um espaço ou dar cara a uma marca."
+  }
+ ],
+ "trabalhos": [
+  {
+   "nome": "Focinhos Amados",
+   "area": "Para o comércio",
+   "resumo": "Site de um banho e tosa de Belo Horizonte. O dono do pet marca o banho respondendo uma pergunta por vez.",
+   "situacao": "Em uso pela loja",
+   "link": "https://focinhosamados.com.br/",
+   "detalhes": {
+    "O problema": "Marcar um banho por mensagem pede muitas idas e vindas: porte, pelo, temperamento, serviço e horário.",
+    "O que eu fiz": "Um agendamento que faz uma pergunta por vez, com desenhos grandes, e manda o pedido completo para o WhatsApp da loja. Funciona no celular, no tablet e no computador, e dá para instalar no celular.",
+    "Situação": "Em uso pela loja, com endereço próprio. Comecei em agosto de 2025 e continuo melhorando."
+   }
+  },
+  {
+   "nome": "Pedido na Fila",
+   "area": "Para o comércio",
+   "resumo": "Para lanchonete com fila. O cliente pede pelo celular enquanto espera, e o caixa recebe o pedido pronto.",
+   "situacao": "Já usado com clientes de verdade. No ar como demonstração",
+   "link": "https://digitalrobertlima.github.io/pedidos-fila/",
+   "detalhes": {
+    "Como nasceu": "Do meu aperto no balcão, com a fila esperando e eu completamente maluco.",
+    "O que eu fiz": "O cliente monta o pedido no celular, sem esperar a vez para falar, e o caixa recebe na hora, com aviso sonoro.",
+    "Situação": "Já usei bastante com clientes de verdade. Hoje está no ar como demonstração."
+   }
+  },
+  {
+   "nome": "Puxa Mesa",
+   "area": "Para o comércio",
+   "resumo": "Para bar pequeno. Mostra quanto cada mesa deve e divide a conta sem briga. O código é aberto.",
+   "situacao": "Em construção, ainda não usado em bar",
+   "link": "https://digitalrobertlima.github.io/comanda/",
+   "detalhes": {
+    "Como nasceu": "Do que aprendi no balcão. Agora comecei outro sistema, do zero, para bar.",
+    "O que eu fiz": "Mostra as mesas vistas de cima e quanto cada uma deve. Dá para anotar o que saiu e fechar a conta em poucos toques.",
+    "Situação": "Em construção. Ainda não foi usado em um bar de verdade, e o nome é provisório."
+   }
+  },
+  {
+   "nome": "RDESK Pix",
+   "area": "Para o comércio",
+   "resumo": "Cria o QR Code Pix com o valor certo. Serve para quem vende e quer cobrar sem digitar a chave toda hora.",
+   "situacao": "No ar e grátis, sem cadastro",
+   "link": "https://digitalrobertlima.github.io/rdesk-pix/"
+  },
+  {
+   "nome": "Store Finder",
+   "area": "Para o comércio",
+   "resumo": "Encontra lojas virtuais ativas em vários países. É para quem vende serviços a essas lojas. A página está em inglês.",
+   "situacao": "No ar, pago por loja encontrada",
+   "link": "https://digitalrobertlima.github.io/store-finder/"
+  },
+  {
+   "nome": "Página para marmitaria",
+   "area": "Para o comércio",
+   "resumo": "Mostra como fica um site simples com cardápio e pedido. É para o comerciante ver antes de encomendar o seu.",
+   "situacao": "Exemplo, com loja e preços inventados",
+   "link": "https://digitalrobertlima.github.io/exemplo-marmitaria/"
+  },
+  {
+   "nome": "SuperApp do bairro",
+   "area": "Para o comércio",
+   "resumo": "Junta produtos de várias lojas da rua num pedido só, para o morador comprar perto de casa.",
+   "situacao": "Em teste, só com o código aberto",
+   "link": "https://github.com/digitalrobertlima/superapp-do-bairro"
+  },
+  {
+   "nome": "Balcão Pronto",
+   "area": "Para o comércio",
+   "resumo": "Imprime cupom, gera Pix e transforma o cardápio em pedido. É para quem atende no balcão.",
+   "situacao": "Em teste",
+   "link": "https://digitalrobertlima.github.io/balcao-pronto/"
+  },
+  {
+   "nome": "Central",
+   "area": "Organização e segurança",
+   "resumo": "Uma cidade em que cada casa é um projeto seu. Mostra o próximo passo para quem se perde em muitas tarefas.",
+   "situacao": "No ar e grátis. Eu já uso",
+   "link": "https://digitalrobertlima.github.io/central/",
+   "detalhes": {
+    "O problema": "Quem toca muita coisa ao mesmo tempo se perde entre mensagens, links e listas.",
+    "O que eu fiz": "Uma tela que mostra sempre o próximo passo, no celular e no computador, até sem internet. Abre com a digital, e doze palavras guardadas no papel trazem tudo de volta em outro aparelho.",
+    "Situação": "No ar e grátis. Eu já uso para organizar os meus projetos. O aplicativo para instalar no Android está em teste."
+   }
+  },
+  {
+   "nome": "Cofre",
+   "area": "Organização e segurança",
+   "resumo": "Guarda senhas e arquivos trancados, que só abrem com 12 palavras ou com a digital. É para quem não quer depender de uma empresa.",
+   "situacao": "Funciona. Falta a revisão de um especialista de fora"
+  },
+  {
+   "nome": "Carteira SOS",
+   "area": "Organização e segurança",
+   "resumo": "Um arquivo que abre sem internet e ajuda a achar o seu dinheiro digital quando o aplicativo da carteira some.",
+   "situacao": "Primeira versão. Mostra os endereços, mas ainda não envia dinheiro",
+   "link": "https://github.com/digitalrobertlima/carteira-sos"
+  },
+  {
+   "nome": "Fortaleza Digital",
+   "area": "Organização e segurança",
+   "resumo": "Um lugar particular para conversar com uma inteligência artificial própria, sem mandar a conversa para uma empresa de IA.",
+   "situacao": "Em construção, para uso pessoal"
+  },
+  {
+   "nome": "BRLS",
+   "area": "Dinheiro digital",
+   "resumo": "Um real digital: cada BRLS foi feito para valer R$ 1. Serve para enviar, receber e combinar trabalhos.",
+   "situacao": "Em teste. Falta a auditoria externa",
+   "link": "https://digitalrobertlima.github.io/xBRL/",
+   "detalhes": {
+    "O problema": "Guardar e enviar dinheiro pelo celular quase sempre depende de um banco ou de uma empresa.",
+    "O que eu fiz": "Um real digital na rede Polygon e duas carteiras em que só a pessoa tem a chave, sem servidor no meio.",
+    "Situação": "Em fase de testes, no celular, no tablet e no computador. Ainda falta a auditoria externa dos contratos. Os valores nas telas são inventados."
+   }
+  },
+  {
+   "nome": "Caixa Forte",
+   "area": "Dinheiro digital",
+   "resumo": "Uma carteira de dinheiro digital para o celular. Só quem tem as palavras de segurança consegue abrir.",
+   "situacao": "Em teste",
+   "link": "https://digitalrobertlima.github.io/xBRL/caixa/",
+   "detalhes": {
+    "O problema": "Guardar e enviar dinheiro pelo celular quase sempre depende de um banco ou de uma empresa.",
+    "O que eu fiz": "Um real digital na rede Polygon e duas carteiras em que só a pessoa tem a chave, sem servidor no meio.",
+    "Situação": "Em fase de testes, no celular, no tablet e no computador. Ainda falta a auditoria externa dos contratos. Os valores nas telas são inventados."
+   }
+  },
+  {
+   "nome": "BRLS Entregas",
+   "area": "Dinheiro digital",
+   "resumo": "Para quem faz entregas. O pagamento fica separado antes e é liberado com um código na porta.",
+   "situacao": "Em teste",
+   "link": "https://digitalrobertlima.github.io/brls-entregas/"
+  },
+  {
+   "nome": "Meu balanço",
+   "area": "Dinheiro digital",
+   "resumo": "Vai mostrar quanto entrou, quanto saiu e se houve lucro ou prejuízo numa carteira digital.",
+   "situacao": "Em construção. A conta ainda não é mostrada",
+   "link": "https://digitalrobertlima.github.io/brls-investir/"
+  },
+  {
+   "nome": "Jornada",
+   "area": "Dinheiro digital",
+   "resumo": "Para quem está endividado. Mostra qual conta atacar primeiro e quais podem esperar. Os dados ficam no aparelho.",
+   "situacao": "No ar e grátis",
+   "link": "https://digitalrobertlima.github.io/jornada/"
+  },
+  {
+   "nome": "Guru Investidor",
+   "area": "Dinheiro digital",
+   "resumo": "Meu canal no YouTube, para quem quer entender de dinheiro e investimentos.",
+   "situacao": "No ar",
+   "link": "https://www.youtube.com/@guruinvestidorbrasil"
+  },
+  {
+   "nome": "Gerador de músicas",
+   "area": "Música, vídeo, livros e jogos",
+   "resumo": "Você escolhe o estilo e ele compõe uma música na hora. Dá para baixar em MP3, mesmo sem saber tocar.",
+   "situacao": "No ar e grátis",
+   "link": "https://digitalrobertlima.github.io/music/",
+   "detalhes": {
+    "O problema": "Criar uma música do zero costuma pedir instrumento, programa caro e muito estudo.",
+    "O que eu fiz": "Um sintetizador que compõe no navegador, sem áudio gravado. Tem do funk de Minas à trilha de cinema, e a faixa sai em MP3.",
+    "Situação": "No ar e grátis. Funciona no celular e no computador."
+   }
+  },
+  {
+   "nome": "Reels Studio",
+   "area": "Música, vídeo, livros e jogos",
+   "resumo": "Transforma um texto em vídeo narrado para redes sociais. É para quem quer publicar sem editar vídeo.",
+   "situacao": "Funciona. Pede uma conta no GitHub",
+   "link": "https://github.com/digitalrobertlima/reels-studio"
+  },
+  {
+   "nome": "Módulo",
+   "area": "Música, vídeo, livros e jogos",
+   "resumo": "Um fliperama de bolso com dez jogos curtos, como cobrinha, labirinto e campo minado.",
+   "situacao": "No ar e grátis",
+   "link": "https://digitalrobertlima.github.io/games/"
+  },
+  {
+   "nome": "Atrevidas",
+   "area": "Música, vídeo, livros e jogos",
+   "resumo": "Página do livro de poesia de Paula Quinaud, com poemas para ler antes de comprar.",
+   "situacao": "No ar",
+   "link": "https://digitalrobertlima.github.io/atrevidas/"
+  },
+  {
+   "nome": "Anas, poesia e outras urgências",
+   "area": "Música, vídeo, livros e jogos",
+   "resumo": "Página de outro livro da mesma autora.",
+   "situacao": "No ar",
+   "link": "https://digitalrobertlima.github.io/anas-poesia/"
+  },
+  {
+   "nome": "Projetos de ambientes",
+   "area": "Ambientes e design",
+   "resumo": "Meus estudos da faculdade: uma cozinha planejada, uma loja de artesanato e um ônibus-conceito.",
+   "situacao": "Textos no ar. As imagens ainda vão entrar",
+   "link": "https://digitalrobertlima.github.io/galaxy/"
+  },
+  {
+   "nome": "RDESK Design",
+   "area": "Ambientes e design",
+   "resumo": "Meu estúdio. Faço projeto 3D, gravação a laser em metal e impressos em papel kraft.",
+   "situacao": "Aberto a pedidos",
+   "link": "https://digitalrobertlima.github.io/recrutamento-rdesk/"
+  },
+  {
+   "nome": "Ambientes Soberanos",
+   "area": "Ambientes e design",
+   "resumo": "Para donos de negócio que querem melhorar o espaço e a presença na internet, a partir de um diagnóstico.",
+   "situacao": "No ar",
+   "link": "https://digitalrobertlima.github.io/soberania/"
+  }
+ ]
+}

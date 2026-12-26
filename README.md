@@ -4,6 +4,7 @@
 - `store-finder/`: página em inglês do Store Finder (era a página inicial até dezembro de 2026). As oito lojas em `store-finder/street.js` são resultados reais de testes. Não inventar lojas.
 - `churrasco/`: vitrine 3D do kit Churrasco da Virada, com pedido pelo WhatsApp. Preço, número e limite ficam em `churrasco/config.js`. A cena 3D vem de `churrasco/fonte/cena.js`; o comando que gera `cena.min.js` está no topo dele.
 - `soberania/`: página antiga em português, sem mudanças.
+- `conector/`: conector de IA do portfólio, ainda não publicado. Os dados saem do `index.html`: ao mudar os trabalhos, a história ou o contato, rode `npm run gerar` em `conector/testes`. Imagens e detalhes em [conector/README.md](conector/README.md).
 
 Projeto novo entra na lista "Todos os trabalhos", na área certa, com três coisas em palavras simples: o que é, para quem serve e em que pé está; só vai para o texto da história se mudar a história. O primeiro destaque é o site em uso real (Focinhos Amados). Projeto ainda não testado fica só na lista, marcado "Em teste"; o Puxa Mesa é a exceção, porque continua a história do Pedido na Fila, e diz que está em construção. Os destaques são no máximo cinco, cada um com a cor do projeto, telas de celular flutuando e situação real. Não escrever resultado nem cliente que não dê para comprovar.
 
