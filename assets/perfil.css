@@ -64,6 +64,9 @@ nav .botao:hover{background:var(--rosa)}
 .flutua img:nth-child(even){margin-top:36px;margin-bottom:-36px}
 .flutua:hover img{translate:0 -10px}
 .flutua:hover img:nth-child(even){translate:0 -18px}
+.mesa{display:block}
+.mesa>img{width:100%;height:auto;border:5px solid #120c0b;border-radius:14px;box-shadow:0 0 0 1px #ffffff40,0 22px 40px #0007}
+.mesa .flutua{position:relative;width:82%;margin:-14% auto 0}
 .vizinhos .flutua{width:min(100%,460px);margin-inline:auto}
 .mais{margin:clamp(48px,6vw,80px) 0 0;font-size:20px;font-weight:600}
 
