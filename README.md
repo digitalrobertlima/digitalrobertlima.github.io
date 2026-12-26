@@ -18,6 +18,12 @@ No capítulo da Focinhos Amados, a pessoa rola o formulário antigo e toca no no
 |---|---|---|
 | <img src="docs/telas/antes-agora-computador.jpg" width="480" alt="Formulário antigo, com 24 campos, ao lado do novo, com uma pergunta por vez"> | <img src="docs/telas/antes-celular.jpg" width="170" alt="Formulário antigo no celular, com rolagem"> | <img src="docs/telas/agora-celular.jpg" width="170" alt="Formulário novo no celular, na pergunta: Thor é cachorro ou gato?"> |
 
+A página termina com uma foto de verdade do Robert (`assets/robert-sorrindo.jpg`, 400 x 400) e os contatos.
+
+| Computador | Tablet | Celular |
+|---|---|---|
+| <img src="docs/telas/fim-computador.jpg" width="480" alt="Fim da página no computador: contatos e a foto redonda do Robert sorrindo, com costura em volta"> | <img src="docs/telas/fim-tablet.jpg" width="260" alt="O mesmo fim de página no tablet"> | <img src="docs/telas/fim-celular.jpg" width="130" alt="O mesmo fim de página no celular, com a foto em cima"> |
+
 Os capítulos são poucos, com decisões e situação real. Projeto novo entra em `trabalhos.html`; só vira capítulo se mudar a história.
 
 ## Todos os trabalhos
