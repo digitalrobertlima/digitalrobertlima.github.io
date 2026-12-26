@@ -31,6 +31,7 @@ for (const [tipo, C, T, opcoes] of [
   assert.match((await usar('ver_trabalho', { nome: 'focinhos' })).structuredContent.detalhes['O problema'], /Marcar um banho/);
   assert.equal((await usar('ver_trabalho', { nome: 'não existe' })).isError, true);
   assert.match((await usar('sobre_robert')).structuredContent.contato.whatsapp, /^https:\/\/wa\.me\/\d+$/);
+  assert.ok((await usar('sobre_robert')).structuredContent.oQueFaz.some((o) => /site/.test(o.oferta)));
   const m = (await usar('preparar_contato', { assunto: 'Quero um site & um app.', nome: 'Ana' })).structuredContent;
   assert.equal(new URL(m.abrirNoWhatsApp).searchParams.get('text'), m.mensagem); assert.match(m.mensagem, /Aqui é Ana\. .*Quero um site & um app\./);
   await c.close();

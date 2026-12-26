@@ -14,7 +14,7 @@ Deixa a inteligência artificial de quem visita consultar os trabalhos do Robert
 |---|---|
 | `listar_trabalhos` | Os trabalhos, por área ou por palavra, com a situação de cada um |
 | `ver_trabalho` | O problema, o que foi feito e a situação |
-| `sobre_robert` | A história e o contato |
+| `sobre_robert` | O que ele faz, a história e o contato |
 | `preparar_contato` | Uma mensagem pronta e o link. Quem envia é a pessoa |
 
 Só lê informação que já é pública. Não guarda nada, não envia nada e não usa chave.
@@ -23,7 +23,7 @@ Só lê informação que já é pública. Não guarda nada, não envia nada e n�
 
 - `packages/portfolio/mcp/acoes.js`: as ações, em funções simples que a página poderá oferecer também por WebMCP.
 - `packages/portfolio/mcp/index.js`: o conector. Atende o protocolo novo (2026-07-28) e o antigo.
-- `packages/portfolio/mcp/dados.json`: **não editar à mão**. Sai do `index.html` do portfólio.
+- `packages/portfolio/mcp/dados.json`: **não editar à mão**. Sai do `index.html` e do `trabalhos.html` do portfólio.
 - `servidor.mjs`: roda o mesmo conector em qualquer computador com Node, sem a DigitalOcean.
 - `project.yml` e `.do/deploy.template.yaml`: a publicação na DigitalOcean Functions, ainda não testada lá.
 

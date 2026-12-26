@@ -30,7 +30,7 @@ function criar() {
   }, async (a) => resposta(verTrabalho(dados, a)));
   s.registerTool('sobre_robert', {
     title: 'Sobre o Robert', annotations: SO_LE,
-    description: 'Quem é o Robert, a história dele, com o que trabalha e como falar com ele.',
+    description: 'Quem é o Robert, o que ele pode fazer por alguém, a história dele e como falar com ele.',
     inputSchema: z.object({}),
   }, async () => resposta(sobreRobert(dados)));
   s.registerTool('preparar_contato', {

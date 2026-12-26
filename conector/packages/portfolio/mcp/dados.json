@@ -2,20 +2,66 @@
  "portfolio": "https://digitalrobertlima.github.io/",
  "sobre": {
   "nome": "Robert Macedo Lima",
-  "apresentacao": "Este é o meu portfólio. Crio sites e apps para o comércio, com apoio de inteligência artificial, e estudo design de ambientes.",
+  "apresentacao": "O que aprendi no balcão, hoje eu desenho na tela. Ponho o seu site .com.br no ar ou faço um aplicativo para você. Trabalho de casa e cuido de tudo, da primeira conversa até funcionar no celular.",
+  "oQueFaz": [
+   {
+    "oferta": "Um site .com.br no ar",
+    "explicacao": "Com endereço próprio, bonito no celular, no tablet e no computador. A Focinhos Amados já recebe pedidos de banho pelo dela."
+   },
+   {
+    "oferta": "Um app que instala pelo site",
+    "explicacao": "A pessoa abre o link, toca em instalar e ele vira um ícone no celular. Não passa por loja de aplicativos. A Central é assim, e eu uso para organizar os meus projetos."
+   },
+   {
+    "oferta": "Um aplicativo para Android",
+    "explicacao": "Um arquivo APK, que a pessoa baixa e instala no celular dela. A Caixa Forte, minha carteira digital, já instala assim. Está em fase de testes."
+   }
+  ],
   "historia": [
-   "Comecei em 2015, como jovem aprendiz na Riachuelo, repondo mercadoria. Depois atendi no balcão, vendi móveis de alto padrão e supervisionei uma loja inteira: equipe, escala, estoque e caixa.",
-   "De manhã, estudo Design de Ambientes na UEMG. É dali que saem os meus projetos de ambientes e a RDESK Design, onde desenho em 3D, gravo a laser e crio impressos.",
-   "Em 2022 escrevi meus primeiros códigos, em Node. Hoje crio com apoio de inteligência artificial e levo a ideia do problema até o ar.",
-   "Como conheço o balcão, comecei por ele. Para o banho e tosa da minha família, fiz o site da Focinhos Amados, em uso até hoje. Depois vieram o Pedido na Fila, o RDESK Pix e o Balcão Pronto, que ainda está em teste.",
-   "O Pedido na Fila nasceu do meu aperto no balcão, com a fila esperando e eu completamente maluco. Usei demais com clientes de verdade, e isso me aliviava muito.",
-   "No balcão, aprendi que um sistema bom é o que ajuda na hora do aperto. Agora estou começando outro, do zero, para bar: o Puxa Mesa. O código é aberto, e quem quiser pode construir junto.",
-   "Também quis entender o dinheiro por dentro. Daí nasceram o BRLS, um real digital ainda em fase inicial, e o canal Guru Investidor, no YouTube.",
-   "E fui além do português: o Store Finder encontra lojas virtuais ativas em vários países."
+   {
+    "texto": "“Robert sabe mexer em tudo nesses celular” É uma frase que eu ouço das pessoas. Só que tudo começou bem longe da tela."
+   },
+   {
+    "quando": "2015",
+    "titulo": "Comecei repondo mercadoria",
+    "texto": "Eu era jovem aprendiz na Riachuelo. Depois fui para o balcão, vendi móveis de alto padrão e supervisionei uma loja inteira: equipe, escala, estoque e caixa. Foi no balcão que aprendi que um sistema bom é o que ajuda na hora do aperto."
+   },
+   {
+    "quando": "De manhã",
+    "titulo": "Estudo como as pessoas usam um espaço",
+    "texto": "Faço Design de Ambientes na UEMG. Já projetei uma cozinha, uma loja de artesanato e um ônibus. Antes do primeiro traço, preciso saber quem vai entrar, por onde a pessoa passa e o que ela precisa alcançar. Numa tela, eu faço as mesmas perguntas."
+   },
+   {
+    "quando": "2022",
+    "titulo": "Escrevi o meu primeiro código",
+    "texto": "Foi em Node. Hoje crio com apoio de inteligência artificial, e ela escreve boa parte do código. Escolher o problema, decidir o que fica de fora, testar e responder pelo resultado é comigo."
+   },
+   {
+    "quando": "Agosto de 2025",
+    "titulo": "A minha família precisava de um site",
+    "texto": "Fiz o da Focinhos Amados, o nosso banho e tosa. Funcionava, mas olhe o que a pessoa encontrava para marcar um banho."
+   },
+   {
+    "titulo": "Um sistema para me socorrer",
+    "texto": "O Pedido na Fila nasceu do meu aperto no balcão, com a fila esperando e eu completamente maluco. O cliente monta o pedido no celular, e o caixa recebe na hora, com aviso sonoro. Usei demais com clientes de verdade, e isso me aliviava muito."
+   },
+   {
+    "quando": "Agora",
+    "titulo": "Comecei outro, do zero",
+    "texto": "O Puxa Mesa é para bar: mostra quanto cada mesa deve e fecha a conta em poucos toques. No primeiro teste, eu mesmo fiquei preso. A mesa não fechava, e a tela avisava sem dizer o que fazer. Virou regra: todo aviso já traz a saída. Está em construção e ainda não foi usado em um bar de verdade."
+   },
+   {
+    "titulo": "Com tanto projeto, quem se perdia era eu",
+    "texto": "Eram mensagens, links e listas demais. Em vez de fazer mais uma lista, desenhei uma cidade: cada projeto é uma casa, e a tela mostra o próximo passo. Já uso para organizar os meus."
+   },
+   {
+    "titulo": "E ainda tem o que faço por curiosidade",
+    "texto": "Um gerador de músicas, um real digital, jogos e páginas de livros. Uns estão no ar, outros em teste, e cada um diz em que pé está."
+   }
   ]
  },
  "contato": {
-  "recado": "Para trabalho remoto, um site, um app ou uma parceria, me chame. Eu mesmo respondo.",
+  "recado": "Pode ser uma loja que ainda não tem site, um aplicativo que só existe na sua cabeça ou uma vaga para trabalhar de casa. Estudo de manhã e trabalho à tarde. Eu mesmo respondo.",
   "whatsapp": "https://wa.me/5531982313684",
   "instagram": "https://www.instagram.com/robertlimadesign/"
  },
@@ -61,7 +107,7 @@
    "situacao": "Já usado com clientes de verdade. No ar como demonstração",
    "link": "https://digitalrobertlima.github.io/pedidos-fila/",
    "detalhes": {
-    "Como nasceu": "Do meu aperto no balcão, com a fila esperando e eu completamente maluco.",
+    "Como nasceu": "Do meu aperto no balcão, com a fila esperando e eu completamente maluco. Ler essa história",
     "O que eu fiz": "O cliente monta o pedido no celular, sem esperar a vez para falar, e o caixa recebe na hora, com aviso sonoro.",
     "Situação": "Já usei bastante com clientes de verdade. Hoje está no ar como demonstração."
    }
@@ -73,7 +119,7 @@
    "situacao": "Em construção, ainda não usado em bar",
    "link": "https://digitalrobertlima.github.io/comanda/",
    "detalhes": {
-    "Como nasceu": "Do que aprendi no balcão. Agora comecei outro sistema, do zero, para bar.",
+    "Como nasceu": "Do que aprendi no balcão. Agora comecei outro sistema, do zero, para bar. Ler a continuação",
     "O que eu fiz": "Mostra as mesas vistas de cima e quanto cada uma deve. Dá para anotar o que saiu e fechar a conta em poucos toques.",
     "Situação": "Em construção. Ainda não foi usado em um bar de verdade, e o nome é provisório."
    }

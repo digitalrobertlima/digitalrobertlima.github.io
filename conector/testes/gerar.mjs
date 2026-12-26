@@ -1,14 +1,15 @@
-/* Tira os dados do conector do próprio portfólio (index.html), para os dois dizerem sempre a mesma coisa. */
+/* Tira os dados do conector do próprio portfólio (index.html e trabalhos.html), para os dois dizerem sempre a mesma coisa. */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parse } from 'node-html-parser';
 
 const SITE = 'https://digitalrobertlima.github.io/';
 export const ARQUIVO = new URL('../packages/portfolio/mcp/dados.json', import.meta.url);
 const texto = (e) => e.textContent.replace(/&nbsp;|\u00a0/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-const exigir = (v, o) => { if (!v || !v.length) throw new Error(`Não achei no index.html: ${o}`); return v; };
+const exigir = (v, o) => { if (!v || !v.length) throw new Error(`Não achei no portfólio: ${o}`); return v; };
 
 export function gerar() {
-  const d = parse(readFileSync(new URL('../../index.html', import.meta.url), 'utf8'));
+  const abrir = (f) => parse(readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8'));
+  const inicio = abrir('index.html'); const d = abrir('trabalhos.html');
   const detalhes = {};
   for (const dl of exigir(d.querySelectorAll('#trabalhos dl, #cidade dl'), 'destaques')) {
     const titulo = dl.closest('section').id === 'cidade' ? 'Central' : texto(dl.closest('article').querySelector('h3'));
@@ -26,11 +27,19 @@ export function gerar() {
     }
   }
   if (Object.keys(detalhes).length) throw new Error(`Destaque sem trabalho na lista: ${Object.keys(detalhes)}`);
-  const link = (b) => exigir(d.querySelectorAll('#contato a').map((a) => a.getAttribute('href')).find((h) => h.includes(b)), b);
+  const link = (b) => exigir(inicio.querySelectorAll('#contato a').map((a) => a.getAttribute('href')).find((h) => h.includes(b)), b);
   return {
     portfolio: SITE,
-    sobre: { nome: texto(d.querySelector('h1')), apresentacao: texto(d.querySelector('header p')), historia: exigir(d.querySelectorAll('#historia .capitulo > p'), 'história').map(texto) },
-    contato: { recado: texto(d.querySelector('#contato p')), whatsapp: link('wa.me').split('?')[0], instagram: link('instagram') },
+    sobre: {
+      nome: texto(inicio.querySelector('.capa .nome')),
+      apresentacao: `${texto(inicio.querySelector('h1'))}. ${texto(inicio.querySelector('.capa p:not(.nome)'))}`,
+      oQueFaz: exigir(inicio.querySelectorAll('#minuto li'), 'o que faz').map((li) => ({ oferta: texto(li.querySelector('h3')), explicacao: li.querySelectorAll('p').map(texto).join(' ') })),
+      historia: exigir(inicio.querySelectorAll('#historia .cap .texto'), 'história').map((c) => ({
+        ...(c.querySelector('.ano') && { quando: texto(c.querySelector('.ano')) }), ...(c.querySelector('h2') && { titulo: texto(c.querySelector('h2')) }),
+        texto: c.querySelectorAll('p:not(.ano)').map(texto).join(' '),
+      })),
+    },
+    contato: { recado: texto(inicio.querySelector('#contato p')), whatsapp: link('wa.me').split('?')[0], instagram: link('instagram') },
     areas, trabalhos,
   };
 }
