@@ -5,7 +5,7 @@ import { after, before, test } from 'node:test';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { Client as ClienteAntigo } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport as TransporteAntigo } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
-import { ARQUIVO, emTexto } from './gerar.mjs';
+import { ARQUIVO, RESUMO, TETO, emTexto, gerar, resumir } from './gerar.mjs';
 
 let servidor; let url;
 before(async () => {
@@ -15,6 +15,12 @@ before(async () => {
 after(() => servidor.kill());
 
 test('os dados são os mesmos do portfólio', () => assert.equal(readFileSync(ARQUIVO, 'utf8'), emTexto(), 'Rode: npm run gerar'));
+
+test('o resumo para IA é o mesmo do portfólio e cabe no limite', () => {
+  assert.equal(readFileSync(RESUMO, 'utf8'), resumir(gerar()), 'Rode: npm run gerar');
+  const d = gerar(); const cheio = resumir({ ...d, trabalhos: Array.from({ length: 40 }, () => d.trabalhos[0]) });
+  assert.ok(cheio.length <= TETO && cheio.includes('wa.me'));
+});
 
 for (const [tipo, C, T, opcoes] of [
   ['protocolo novo (2026-07-28)', Client, StreamableHTTPClientTransport, { versionNegotiation: { mode: { pin: '2026-07-28' } } }],

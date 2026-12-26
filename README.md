@@ -25,6 +25,16 @@ A página termina com uma foto de verdade do Robert (`assets/robert-sorrindo.jpg
 |---|---|---|
 | <img src="docs/telas/fim-computador.jpg" width="480" alt="Fim da página no computador: contatos e a foto redonda do Robert sorrindo, com costura em volta"> | <img src="docs/telas/fim-tablet.jpg" width="260" alt="O mesmo fim de página no tablet"> | <img src="docs/telas/fim-celular.jpg" width="130" alt="O mesmo fim de página no celular, com a foto em cima"> |
 
+### Pergunte à sua IA sobre mim
+
+Um link na página inicial e em `trabalhos.html` mostra um resumo curto, pronto para colar em qualquer IA, mesmo sem conector. O texto é o arquivo `resumo-para-ia.txt`, tirado das próprias páginas por `npm run gerar` (em `conector/testes`). Nunca passa de 1.500 letras: se os trabalhos crescerem, saem os últimos destaques, e o link para a lista completa continua.
+
+<img src="docs/telas/resumo-ia-link.jpg" width="480" alt="O link Pergunte à sua IA sobre mim, embaixo dos três cartões da página inicial">
+
+| Computador | Tablet | Celular |
+|---|---|---|
+| <img src="docs/telas/resumo-ia-computador.jpg" width="480" alt="Janela com o resumo e o botão Copiar o resumo, no computador"> | <img src="docs/telas/resumo-ia-tablet.jpg" width="260" alt="A mesma janela no tablet"> | <img src="docs/telas/resumo-ia-celular.jpg" width="150" alt="A mesma janela no celular"> |
+
 Os capítulos são poucos, com decisões e situação real. Projeto novo entra em `trabalhos.html`; só vira capítulo se mudar a história.
 
 ## Todos os trabalhos

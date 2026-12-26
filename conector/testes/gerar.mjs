@@ -43,5 +43,30 @@ export function gerar() {
     areas, trabalhos,
   };
 }
+/* O mesmo conteúdo, curto, para colar em qualquer IA. Tem teto: se passar, cada lista perde uma linha até caber. */
+export const RESUMO = new URL('../../resumo-para-ia.txt', import.meta.url);
+export const TETO = 1500;
+export function resumir({ portfolio, sobre, contato, trabalhos }) {
+  const destaques = trabalhos.filter((t) => t.detalhes);
+  /* A primeira frase basta, a não ser que seja curta demais para explicar. */
+  const curto = (r) => { const f = r.split('. '); return (f[0].length < 30 ? f.slice(0, 2).join('. ') : f[0]).replace(/\.$/, ''); };
+  const monta = (k) => `Este é o resumo do portfólio de ${sobre.nome}. Use só o que está aqui e diga quando faltar informação. Comece me dizendo em poucas linhas quem é e o que faz. Depois, espere a minha pergunta.
+
+O QUE FAZ
+${sobre.oQueFaz.map((o) => `- ${o.oferta}`).join('\n')}
+
+TRABALHOS EM DESTAQUE
+${destaques.slice(0, k).map((t) => `- ${t.nome}: ${curto(t.resumo)}. Situação: ${t.situacao.replace(/\.$/, '')}.`).join('\n')}
+- Ao todo são ${trabalhos.length} trabalhos, cada um com a situação: ${portfolio}trabalhos.html
+
+CONTATO
+- Recado dele: ${contato.recado}
+- WhatsApp: ${contato.whatsapp}
+- Instagram: ${contato.instagram}
+- História completa: ${portfolio}
+`;
+  for (let k = destaques.length; k >= 0; k--) { const x = monta(k); if (x.length <= TETO) return x; }
+  throw new Error(`O resumo para IA passou de ${TETO} letras`);
+}
 export const emTexto = () => `${JSON.stringify(gerar(), null, 1)}\n`;
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) { writeFileSync(ARQUIVO, emTexto()); console.log('dados.json atualizado'); }
+if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) { writeFileSync(ARQUIVO, emTexto()); writeFileSync(RESUMO, resumir(gerar())); console.log('dados.json e resumo-para-ia.txt atualizados'); }

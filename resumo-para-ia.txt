@@ -1,0 +1,21 @@
+Este é o resumo do portfólio de Robert Macedo Lima. Use só o que está aqui e diga quando faltar informação. Comece me dizendo em poucas linhas quem é e o que faz. Depois, espere a minha pergunta.
+
+O QUE FAZ
+- Um site .com.br no ar
+- Um app que instala pelo site
+- Um aplicativo para Android
+
+TRABALHOS EM DESTAQUE
+- Focinhos Amados: Site de um banho e tosa de Belo Horizonte. Situação: Em uso pela loja.
+- Pedido na Fila: Para lanchonete com fila. O cliente pede pelo celular enquanto espera, e o caixa recebe o pedido pronto. Situação: Já usado com clientes de verdade. No ar como demonstração.
+- Puxa Mesa: Para bar pequeno. Mostra quanto cada mesa deve e divide a conta sem briga. Situação: Em construção, ainda não usado em bar.
+- Central: Uma cidade em que cada casa é um projeto seu. Situação: No ar e grátis. Eu já uso.
+- BRLS: Um real digital: cada BRLS foi feito para valer R$ 1. Situação: Em teste. Falta a auditoria externa.
+- Caixa Forte: Uma carteira de dinheiro digital para o celular. Situação: Em teste.
+- Ao todo são 26 trabalhos, cada um com a situação: https://digitalrobertlima.github.io/trabalhos.html
+
+CONTATO
+- Recado dele: Pode ser uma loja que ainda não tem site, um aplicativo que só existe na sua cabeça ou uma vaga para trabalhar de casa. Estudo de manhã e trabalho à tarde. Eu mesmo respondo.
+- WhatsApp: https://wa.me/5531982313684
+- Instagram: https://www.instagram.com/robertlimadesign/
+- História completa: https://digitalrobertlima.github.io/
