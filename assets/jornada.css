@@ -66,7 +66,7 @@ nav .cheio:hover{filter:brightness(1.12)}
 .prova2 figure{margin:0}
 .prova2 .fone{display:block;width:100%;aspect-ratio:1/2;padding:0;overflow:hidden;background:#fff}
 .prova2 .rola{overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin}
-.prova2 button{cursor:pointer}
+.prova2 button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .prova2 img{width:100%;height:auto}
 .prova2 figcaption{margin-top:16px;line-height:1.4}
 .prova2 strong{display:block}
@@ -97,5 +97,8 @@ nav .cheio:hover{filter:brightness(1.12)}
   .cap{padding-left:62px}
   .dia{grid-template-columns:repeat(2,minmax(0,1fr))}
   .minuto li img{max-height:260px}
+  /* Uma embaixo da outra: lado a lado ficam pequenas demais para o dedo. */
+  .prova2{grid-template-columns:minmax(0,1fr);gap:40px}
+  .prova2 .fone{width:min(100%,264px)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

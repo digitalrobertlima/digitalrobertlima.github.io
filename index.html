@@ -150,13 +150,18 @@ Olá, mundo!</pre>
   const telas = ['Qual o nome do seu pet?', 'Thor é cachorro ou gato?', 'Qual o tamanho do Thor?', 'E o pelo do Thor?', 'Thor é manso ou bravo?'];
   const botao = document.getElementById('novo'), img = botao.querySelector('img'), dica = document.getElementById('novo-dica');
   let n = 0;
+  const fotos = [];
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return;
+    o.disconnect();
+    telas.forEach((_, i) => { (fotos[i] = new Image()).src = `assets/obras/passo-${i + 1}.jpg`; });
+  }, { rootMargin: '600px' }).observe(botao);
   botao.addEventListener('click', () => {
     n = (n + 1) % telas.length;
     img.src = `assets/obras/passo-${n + 1}.jpg`;
     img.alt = telas[n];
     dica.textContent = n === telas.length - 1 ? 'E segue assim até o fim. Toque para recomeçar.' : 'Toque de novo. Pergunta ' + (n + 1) + ' das primeiras ' + telas.length + '.';
   });
-  botao.addEventListener('pointerenter', () => telas.forEach((_, i) => { new Image().src = `assets/obras/passo-${i + 1}.jpg`; }), { once: true });
 }
 </script>
 </body>
