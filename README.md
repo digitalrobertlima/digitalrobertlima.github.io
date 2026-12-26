@@ -5,6 +5,7 @@
 - `store-finder/`: página em inglês do Store Finder (era a página inicial até dezembro de 2026). As oito lojas em `store-finder/street.js` são resultados reais de testes. Não inventar lojas.
 - `churrasco/`: vitrine 3D do kit Churrasco da Virada, com pedido pelo WhatsApp. Preço, número e limite ficam em `churrasco/config.js`. A cena 3D vem de `churrasco/fonte/cena.js`; o comando que gera `cena.min.js` está no topo dele.
 - `soberania/`: página antiga em português, sem mudanças.
+- `conector/`: conector de IA do portfólio, ainda não publicado. Os dados saem do `index.html` e do `trabalhos.html`: ao mudar os trabalhos, a história ou o contato, rode `npm run gerar` em `conector/testes`. Imagens e detalhes em [conector/README.md](conector/README.md).
 
 ## Página inicial
 

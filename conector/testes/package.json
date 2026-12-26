@@ -1,0 +1,14 @@
+{
+  "name": "conector-testes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gerar": "node gerar.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "node-html-parser": "^7.0.1"
+  }
+}

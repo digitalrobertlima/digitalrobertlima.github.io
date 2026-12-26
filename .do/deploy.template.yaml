@@ -1,0 +1,13 @@
+# Botão "Deploy to DigitalOcean" do conector de IA (pasta conector/). O portfólio continua no GitHub Pages.
+spec:
+  name: conector-portfolio
+  functions:
+    - name: conector
+      git:
+        repo_clone_url: https://github.com/digitalrobertlima/digitalrobertlima.github.io.git
+        branch: main
+      source_dir: conector
+  ingress:
+    rules:
+      - match: { path: { prefix: / } }
+        component: { name: conector }
