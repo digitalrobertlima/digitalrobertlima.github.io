@@ -31,6 +31,17 @@ nav .botao:hover{background:var(--rosa)}
 .caso dl{margin:0 0 14px}
 .caso dt{font-weight:600;color:var(--rosa)}
 .caso dd{margin:2px 0 14px;max-width:34em}
+.principal{grid-template-columns:minmax(0,5fr) minmax(0,7fr);padding:clamp(28px,4vw,56px);border-radius:24px;background:#e6f6eb;color:#12351f}
+.principal h3{margin-bottom:12px;font-size:clamp(40px,4.4vw,60px);color:#0b2d18}
+.principal p{margin:0 0 22px;font-size:20px;line-height:1.4;font-weight:600}
+.principal dt{color:#0a6b30}
+.principal .botao{background:#0a6b30;color:#fff}
+.principal .botao:hover{background:#0b4f26}
+.principal :focus-visible{outline-color:#0a6b30}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,18px);align-items:center;transition:translate .25s}
+.trio:hover{translate:0 -8px}
+.trio img{width:100%;height:auto;border:4px solid #120c0b;border-radius:clamp(14px,1.8vw,24px);box-shadow:0 14px 28px #0b2d1833}
+.trio img:nth-child(2){scale:1.08;z-index:1}
 .mais{margin:clamp(48px,6vw,80px) 0 0;font-size:20px;font-weight:600}
 
 .defs{position:absolute}
@@ -98,6 +109,7 @@ li a:hover{text-decoration-color:var(--rosa);text-decoration-thickness:1px}
 }
 @media(max-width:760px){
   .caso{grid-template-columns:minmax(0,1fr)}
+  .principal{margin-inline:-12px;padding:28px 20px 36px}
   .capitulo,.historia .largo{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:0 52px}
   .historia .capitulo>*{grid-row:auto;grid-column:1}
   .abotoa{order:-1;justify-self:center}
