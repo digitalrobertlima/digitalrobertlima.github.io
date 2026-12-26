@@ -24,7 +24,11 @@ nav .cheio:hover{filter:brightness(1.12)}
 .capa>div{position:relative;width:min(56%,720px);padding-block:56px}
 .capa .nome{margin:0 0 22px;font-weight:600;font-size:20px;color:#f0b3b0}
 .capa p:not(.nome){max-width:27em;margin:26px 0 24px;font-size:20px}
-.fim>div{width:min(52%,620px)}
+.fim{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:clamp(32px,6vw,90px);padding:clamp(72px,9vw,130px) var(--lado)}
+.fim>div{flex:1;max-width:620px}
+.fim p{max-width:27em;margin:26px 0 24px;font-size:20px}
+/* Foto redonda com costura em volta, como os botões do caminho. O arquivo tem 400 px: não passar de 300 px. */
+.fim>img{flex:none;width:clamp(200px,24vw,300px);height:auto;padding:12px;border:3px dashed #d98b93;border-radius:50%}
 
 .verde{--fundo:#e6f6eb;--cor:#12351f;--luz:#0a6b30;--tinta:#fff;--linha:#0a6b30}
 .noite{--fundo:#0f1d3d;--cor:#f4f0e6;--luz:#ffc93c;--tinta:#10203f;--linha:#ffc93c}
@@ -91,10 +95,11 @@ nav .cheio:hover{filter:brightness(1.12)}
   body{font-size:17px}
   .capa{display:block;min-height:0}
   .capa>img{position:static;width:calc(100% + 40px);max-width:none;margin-inline:-20px;height:auto;aspect-ratio:1/.92;object-position:50% 12%;-webkit-mask:linear-gradient(0deg,#0000,#000 34%);mask:linear-gradient(0deg,#0000,#000 34%)}
-  .capa>div,.fim>div{width:auto;margin-top:-64px;padding-block:0 40px}
+  .capa>div{width:auto;margin-top:-64px;padding-block:0 40px}
   .capa .nome{margin-bottom:12px}
-  .capa p:not(.nome){font-size:18px;margin:18px 0 16px}
+  .capa p:not(.nome),.fim p{font-size:18px;margin:18px 0 16px}
   .cap{padding-left:62px}
+  .fim{flex-direction:column;align-items:flex-start}
   .dia{grid-template-columns:repeat(2,minmax(0,1fr))}
   .minuto li img{max-height:260px}
   /* Uma embaixo da outra: lado a lado ficam pequenas demais para o dedo. */
