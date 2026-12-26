@@ -180,3 +180,6 @@ small{display:block;color:var(--rosa);font-size:15px;line-height:1.4}
 @media(min-width:761px){
   .capitulo.largo::before,.capitulo.largo::after{bottom:auto;height:60px}
 }
+.topo{padding:28px max(24px,calc((100vw - 1240px)/2)) 0}
+.topo h1{font-size:clamp(46px,7vw,96px);margin-top:clamp(40px,6vw,88px)}
+.topo p{font-size:20px;max-width:34em;margin:24px 0 0}
