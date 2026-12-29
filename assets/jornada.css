@@ -1,13 +1,16 @@
-@font-face{font-family:Newsreader;src:url(newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Sansita Swashed";src:url(sansita-swashed.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(bricolage-grotesque.woff2) format("woff2");font-weight:200 800;font-display:swap}
+/* Letra irmã, sem floreio: na Sansita Swashed, siglas em maiúsculas ficam difíceis de ler. */
+@font-face{font-family:"Sansita Siglas";src:url(sansita-siglas.woff2) format("woff2");font-weight:800;font-display:swap}
+.sigla{font:inherit;font-family:"Sansita Siglas","Sansita Swashed",serif;letter-spacing:.01em}
 :root{color-scheme:dark;--lado:max(24px,calc((100vw - 1240px)/2))}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:#050404;color:#f7ece8;font:18px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.fala{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.022em;margin:0;text-wrap:balance}
-h1{font-size:clamp(44px,6.2vw,92px);line-height:.98}
-h2{font-size:clamp(36px,4.4vw,64px);line-height:1.04}
-h3{font-size:clamp(27px,2.4vw,34px);line-height:1.1}
+body{margin:0;background:#050404;color:#f7ece8;font:18px/1.6 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fala{font-family:"Sansita Swashed",Georgia,serif;font-weight:800;letter-spacing:-.005em;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,6.6vw,98px);line-height:1.04}
+h2{font-size:clamp(38px,4.7vw,68px);line-height:1.06}
+h3{font-size:clamp(25px,2.3vw,33px);line-height:1.08}
 p{margin:0;text-wrap:pretty}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
@@ -54,7 +57,7 @@ nav .cheio:hover{filter:brightness(1.12)}
 .texto .ano{margin:0 0 10px;font-weight:700;color:var(--linha)}
 .texto nav,.decisoes nav{margin-top:26px}
 .frase{grid-template-columns:minmax(0,1fr);padding-bottom:0}
-.fala{font-size:clamp(42px,6.4vw,96px);line-height:1;max-width:none!important;margin:0!important}
+.fala{font-size:clamp(44px,6.8vw,102px);line-height:1.06;max-width:none!important;margin:0!important}
 .frase .texto p:last-child{font-size:22px}
 .arte svg{width:100%;height:auto;box-shadow:0 22px 48px #0005}
 .codigo{margin:0;padding:clamp(22px,3vw,40px);overflow-x:auto;border:1px solid #3a2d2a;border-radius:12px;background:#000;font:500 clamp(14px,1.4vw,20px)/1.7 ui-monospace,Menlo,Consolas,monospace}

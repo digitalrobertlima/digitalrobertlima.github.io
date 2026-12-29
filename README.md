@@ -7,6 +7,10 @@
 - `soberania/`: página antiga em português, sem mudanças.
 - `conector/`: conector de IA do portfólio, ainda não publicado. Os dados saem do `index.html` e do `trabalhos.html`: ao mudar os trabalhos, a história ou o contato, rode `npm run gerar` em `conector/testes`. Imagens e detalhes em [conector/README.md](conector/README.md).
 
+## Letras
+
+Títulos em Sansita Swashed 800, com jeito de letreiro pintado à mão, e texto em Bricolage Grotesque. Siglas em maiúsculas nos títulos (BRLS, RDESK, SOS, IA) levam `<b class="sigla">`, que usa a Sansita sem floreio, porque os floreios atrapalham a leitura. As letras são livres (licença OFL) e ficam em `assets/`. `newsreader.woff2` e `figtree.woff2` continuam lá porque outras páginas usam.
+
 ## Página inicial
 
 | Computador | Tablet | Celular |
@@ -51,4 +55,4 @@ A Central tem um espaço só dela, depois dos destaques: um dia inteiro na cidad
 |---|---|---|
 | <img src="docs/telas/cidade-computador.jpg" width="480" alt="Espaço da Central no computador: quatro cenas da cidade, da manhã à noite, e as telas do aplicativo"> | <img src="docs/telas/cidade-tablet.jpg" width="260" alt="O mesmo espaço no tablet"> | <img src="docs/telas/cidade-celular.jpg" width="130" alt="O mesmo espaço no celular, com as cenas de duas em duas"> |
 
-<sub>Página inicial: telas de 26/12/2026. Trabalhos: telas de 25/12/2026.</sub>
+<sub>Telas de 29/12/2026.</sub>
