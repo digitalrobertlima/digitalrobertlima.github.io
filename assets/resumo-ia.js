@@ -5,7 +5,7 @@
     janela = document.createElement('dialog');
     janela.className = 'ia';
     janela.setAttribute('aria-labelledby', 'ia-titulo');
-    janela.innerHTML = `<h2 id="ia-titulo">Pergunte à sua IA sobre mim</h2>
+    janela.innerHTML = `<h2 id="ia-titulo">Pergunte à sua <b class="sigla">IA</b> sobre mim</h2>
       <p>Copie este resumo e cole no ChatGPT, no Gemini, no Claude ou em outra. Depois, pergunte o que quiser.</p>
       <div class="acoes"><button type="button" class="copiar">Copiar o resumo</button><button type="button" class="fechar">Fechar</button></div>
       <p class="recado" role="status"></p><pre tabindex="0" aria-label="Texto do resumo"></pre>`;
